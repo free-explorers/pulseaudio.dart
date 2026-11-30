@@ -3,6 +3,7 @@ import 'dart:ffi';
 import 'dart:isolate';
 
 import 'package:ffi/ffi.dart';
+import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:pulseaudio/src/generated_bindings.dart';
 import 'package:pulseaudio/src/model/isolate_request.dart';
 import 'package:pulseaudio/src/model/isolate_response.dart';
@@ -97,6 +98,13 @@ class PulseIsolate {
     return _instance!;
   }
 
+  /// Longest wait of the main loop in debug builds.
+  ///
+  /// A hot reload waits for every isolate of the group to return to Dart, so
+  /// an isolate blocked in `pa_mainloop_poll` would hold it back until the
+  /// next server event.
+  static const _debugPollTimeout = Duration(milliseconds: 100);
+
   /// First half of a main loop iteration: prepare, then let the isolate
   /// handle its pending requests before [_pollMainLoop] blocks.
   ///
@@ -107,10 +115,15 @@ class PulseIsolate {
   /// queued before the prepare is handled before the poll, and one queued after
   /// it wakes the poll. A request handled there may add or enable main loop
   /// events, which libpulse answers with a wakeup of its own.
+  ///
+  /// Debug builds bound the wait by [_debugPollTimeout] instead.
   static void _prepareMainLoop() {
     final instance = _instance;
     if (instance == null) return;
-    pa.pa_mainloop_prepare(instance.mainloop, -1);
+    pa.pa_mainloop_prepare(
+      instance.mainloop,
+      kDebugMode ? _debugPollTimeout.inMicroseconds : -1,
+    );
     Timer.run(_pollMainLoop);
   }
 

@@ -1,3 +1,8 @@
+## 0.0.12
+* bound the wait for PulseAudio events to 100 ms in debug builds, so a hot reload
+  no longer hangs until the next event; profile and release builds still wait
+  without a timeout
+
 ## 0.0.11
 * wait for PulseAudio events instead of polling the main loop every 50 ms:
   an idle client no longer wakes the CPU, and requests are answered at once
