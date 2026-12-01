@@ -7,6 +7,7 @@ This repository contains a Dart client library to interact with PulseAudio, a so
 - Connect to the PulseAudio server
 - Get information about the server, sinks, and sources
 - Set the volume and mute status of sinks and sources
+- List the streams recording from a source
 - Listen to events from the server, such as sink and source changes
 
 ## Getting started

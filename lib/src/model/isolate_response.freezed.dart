@@ -1,6 +1,5 @@
-// dart format width=80
-// coverage:ignore-file
 // GENERATED CODE - DO NOT MODIFY BY HAND
+// coverage:ignore-file
 // ignore_for_file: type=lint
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
@@ -34,6 +33,483 @@ mixin _$IsolateResponse {
 class $IsolateResponseCopyWith<$Res> {
   $IsolateResponseCopyWith(
       IsolateResponse _, $Res Function(IsolateResponse) __);
+}
+
+/// Adds pattern-matching-related methods to [IsolateResponse].
+extension IsolateResponsePatterns on IsolateResponse {
+  /// A variant of `map` that fallback to returning `orElse`.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case _:
+  ///     return orElse();
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(OnReadyResponse value)? ready,
+    TResult Function(OnServerInfoChangedResponse value)? onServerInfoChanged,
+    TResult Function(OnSinkChangedResponse value)? onSinkChanged,
+    TResult Function(OnSinkRemovedResponse value)? onSinkRemoved,
+    TResult Function(OnSourceChangedResponse value)? onSourceChanged,
+    TResult Function(OnSourceRemovedResponse value)? onSourceRemoved,
+    TResult Function(OnSourceOutputChangedResponse value)?
+        onSourceOutputChanged,
+    TResult Function(OnSourceOutputRemovedResponse value)?
+        onSourceOutputRemoved,
+    TResult Function(OnSinkListResponse value)? onSinkList,
+    TResult Function(OnSourceListResponse value)? onSourceList,
+    TResult Function(OnSourceOutputListResponse value)? onSourceOutputList,
+    TResult Function(OnServerInfoResponse value)? onServerInfo,
+    TResult Function(SetSinkVolumeResponse value)? setSinkVolume,
+    TResult Function(SetSourceVolumeResponse value)? setSourceVolume,
+    TResult Function(SetSinkMuteResponse value)? setSinkMute,
+    TResult Function(SetSourceMuteResponse value)? setSourceMute,
+    TResult Function(SetDefaultSinkResponse value)? setDefaultSink,
+    TResult Function(SetDefaultSourceResponse value)? setDefaultSource,
+    required TResult orElse(),
+  }) {
+    final _that = this;
+    switch (_that) {
+      case OnReadyResponse() when ready != null:
+        return ready(_that);
+      case OnServerInfoChangedResponse() when onServerInfoChanged != null:
+        return onServerInfoChanged(_that);
+      case OnSinkChangedResponse() when onSinkChanged != null:
+        return onSinkChanged(_that);
+      case OnSinkRemovedResponse() when onSinkRemoved != null:
+        return onSinkRemoved(_that);
+      case OnSourceChangedResponse() when onSourceChanged != null:
+        return onSourceChanged(_that);
+      case OnSourceRemovedResponse() when onSourceRemoved != null:
+        return onSourceRemoved(_that);
+      case OnSourceOutputChangedResponse() when onSourceOutputChanged != null:
+        return onSourceOutputChanged(_that);
+      case OnSourceOutputRemovedResponse() when onSourceOutputRemoved != null:
+        return onSourceOutputRemoved(_that);
+      case OnSinkListResponse() when onSinkList != null:
+        return onSinkList(_that);
+      case OnSourceListResponse() when onSourceList != null:
+        return onSourceList(_that);
+      case OnSourceOutputListResponse() when onSourceOutputList != null:
+        return onSourceOutputList(_that);
+      case OnServerInfoResponse() when onServerInfo != null:
+        return onServerInfo(_that);
+      case SetSinkVolumeResponse() when setSinkVolume != null:
+        return setSinkVolume(_that);
+      case SetSourceVolumeResponse() when setSourceVolume != null:
+        return setSourceVolume(_that);
+      case SetSinkMuteResponse() when setSinkMute != null:
+        return setSinkMute(_that);
+      case SetSourceMuteResponse() when setSourceMute != null:
+        return setSourceMute(_that);
+      case SetDefaultSinkResponse() when setDefaultSink != null:
+        return setDefaultSink(_that);
+      case SetDefaultSourceResponse() when setDefaultSource != null:
+        return setDefaultSource(_that);
+      case _:
+        return orElse();
+    }
+  }
+
+  /// A `switch`-like method, using callbacks.
+  ///
+  /// Callbacks receives the raw object, upcasted.
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case final Subclass2 value:
+  ///     return ...;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(OnReadyResponse value) ready,
+    required TResult Function(OnServerInfoChangedResponse value)
+        onServerInfoChanged,
+    required TResult Function(OnSinkChangedResponse value) onSinkChanged,
+    required TResult Function(OnSinkRemovedResponse value) onSinkRemoved,
+    required TResult Function(OnSourceChangedResponse value) onSourceChanged,
+    required TResult Function(OnSourceRemovedResponse value) onSourceRemoved,
+    required TResult Function(OnSourceOutputChangedResponse value)
+        onSourceOutputChanged,
+    required TResult Function(OnSourceOutputRemovedResponse value)
+        onSourceOutputRemoved,
+    required TResult Function(OnSinkListResponse value) onSinkList,
+    required TResult Function(OnSourceListResponse value) onSourceList,
+    required TResult Function(OnSourceOutputListResponse value)
+        onSourceOutputList,
+    required TResult Function(OnServerInfoResponse value) onServerInfo,
+    required TResult Function(SetSinkVolumeResponse value) setSinkVolume,
+    required TResult Function(SetSourceVolumeResponse value) setSourceVolume,
+    required TResult Function(SetSinkMuteResponse value) setSinkMute,
+    required TResult Function(SetSourceMuteResponse value) setSourceMute,
+    required TResult Function(SetDefaultSinkResponse value) setDefaultSink,
+    required TResult Function(SetDefaultSourceResponse value) setDefaultSource,
+  }) {
+    final _that = this;
+    switch (_that) {
+      case OnReadyResponse():
+        return ready(_that);
+      case OnServerInfoChangedResponse():
+        return onServerInfoChanged(_that);
+      case OnSinkChangedResponse():
+        return onSinkChanged(_that);
+      case OnSinkRemovedResponse():
+        return onSinkRemoved(_that);
+      case OnSourceChangedResponse():
+        return onSourceChanged(_that);
+      case OnSourceRemovedResponse():
+        return onSourceRemoved(_that);
+      case OnSourceOutputChangedResponse():
+        return onSourceOutputChanged(_that);
+      case OnSourceOutputRemovedResponse():
+        return onSourceOutputRemoved(_that);
+      case OnSinkListResponse():
+        return onSinkList(_that);
+      case OnSourceListResponse():
+        return onSourceList(_that);
+      case OnSourceOutputListResponse():
+        return onSourceOutputList(_that);
+      case OnServerInfoResponse():
+        return onServerInfo(_that);
+      case SetSinkVolumeResponse():
+        return setSinkVolume(_that);
+      case SetSourceVolumeResponse():
+        return setSourceVolume(_that);
+      case SetSinkMuteResponse():
+        return setSinkMute(_that);
+      case SetSourceMuteResponse():
+        return setSourceMute(_that);
+      case SetDefaultSinkResponse():
+        return setDefaultSink(_that);
+      case SetDefaultSourceResponse():
+        return setDefaultSource(_that);
+    }
+  }
+
+  /// A variant of `map` that fallback to returning `null`.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case _:
+  ///     return null;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(OnReadyResponse value)? ready,
+    TResult? Function(OnServerInfoChangedResponse value)? onServerInfoChanged,
+    TResult? Function(OnSinkChangedResponse value)? onSinkChanged,
+    TResult? Function(OnSinkRemovedResponse value)? onSinkRemoved,
+    TResult? Function(OnSourceChangedResponse value)? onSourceChanged,
+    TResult? Function(OnSourceRemovedResponse value)? onSourceRemoved,
+    TResult? Function(OnSourceOutputChangedResponse value)?
+        onSourceOutputChanged,
+    TResult? Function(OnSourceOutputRemovedResponse value)?
+        onSourceOutputRemoved,
+    TResult? Function(OnSinkListResponse value)? onSinkList,
+    TResult? Function(OnSourceListResponse value)? onSourceList,
+    TResult? Function(OnSourceOutputListResponse value)? onSourceOutputList,
+    TResult? Function(OnServerInfoResponse value)? onServerInfo,
+    TResult? Function(SetSinkVolumeResponse value)? setSinkVolume,
+    TResult? Function(SetSourceVolumeResponse value)? setSourceVolume,
+    TResult? Function(SetSinkMuteResponse value)? setSinkMute,
+    TResult? Function(SetSourceMuteResponse value)? setSourceMute,
+    TResult? Function(SetDefaultSinkResponse value)? setDefaultSink,
+    TResult? Function(SetDefaultSourceResponse value)? setDefaultSource,
+  }) {
+    final _that = this;
+    switch (_that) {
+      case OnReadyResponse() when ready != null:
+        return ready(_that);
+      case OnServerInfoChangedResponse() when onServerInfoChanged != null:
+        return onServerInfoChanged(_that);
+      case OnSinkChangedResponse() when onSinkChanged != null:
+        return onSinkChanged(_that);
+      case OnSinkRemovedResponse() when onSinkRemoved != null:
+        return onSinkRemoved(_that);
+      case OnSourceChangedResponse() when onSourceChanged != null:
+        return onSourceChanged(_that);
+      case OnSourceRemovedResponse() when onSourceRemoved != null:
+        return onSourceRemoved(_that);
+      case OnSourceOutputChangedResponse() when onSourceOutputChanged != null:
+        return onSourceOutputChanged(_that);
+      case OnSourceOutputRemovedResponse() when onSourceOutputRemoved != null:
+        return onSourceOutputRemoved(_that);
+      case OnSinkListResponse() when onSinkList != null:
+        return onSinkList(_that);
+      case OnSourceListResponse() when onSourceList != null:
+        return onSourceList(_that);
+      case OnSourceOutputListResponse() when onSourceOutputList != null:
+        return onSourceOutputList(_that);
+      case OnServerInfoResponse() when onServerInfo != null:
+        return onServerInfo(_that);
+      case SetSinkVolumeResponse() when setSinkVolume != null:
+        return setSinkVolume(_that);
+      case SetSourceVolumeResponse() when setSourceVolume != null:
+        return setSourceVolume(_that);
+      case SetSinkMuteResponse() when setSinkMute != null:
+        return setSinkMute(_that);
+      case SetSourceMuteResponse() when setSourceMute != null:
+        return setSourceMute(_that);
+      case SetDefaultSinkResponse() when setDefaultSink != null:
+        return setDefaultSink(_that);
+      case SetDefaultSourceResponse() when setDefaultSource != null:
+        return setDefaultSource(_that);
+      case _:
+        return null;
+    }
+  }
+
+  /// A variant of `when` that fallback to an `orElse` callback.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case _:
+  ///     return orElse();
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function()? ready,
+    TResult Function(PulseAudioServerInfo serverInfo)? onServerInfoChanged,
+    TResult Function(PulseAudioSink sink)? onSinkChanged,
+    TResult Function(int index)? onSinkRemoved,
+    TResult Function(PulseAudioSource source)? onSourceChanged,
+    TResult Function(int index)? onSourceRemoved,
+    TResult Function(PulseAudioSourceOutput sourceOutput)?
+        onSourceOutputChanged,
+    TResult Function(int index)? onSourceOutputRemoved,
+    TResult Function(int requestId, List<PulseAudioSink> list)? onSinkList,
+    TResult Function(int requestId, List<PulseAudioSource> list)? onSourceList,
+    TResult Function(int requestId, List<PulseAudioSourceOutput> list)?
+        onSourceOutputList,
+    TResult Function(int requestId, PulseAudioServerInfo info)? onServerInfo,
+    TResult Function(int requestId)? setSinkVolume,
+    TResult Function(int requestId)? setSourceVolume,
+    TResult Function(int requestId)? setSinkMute,
+    TResult Function(int requestId)? setSourceMute,
+    TResult Function(int requestId)? setDefaultSink,
+    TResult Function(int requestId)? setDefaultSource,
+    required TResult orElse(),
+  }) {
+    final _that = this;
+    switch (_that) {
+      case OnReadyResponse() when ready != null:
+        return ready();
+      case OnServerInfoChangedResponse() when onServerInfoChanged != null:
+        return onServerInfoChanged(_that.serverInfo);
+      case OnSinkChangedResponse() when onSinkChanged != null:
+        return onSinkChanged(_that.sink);
+      case OnSinkRemovedResponse() when onSinkRemoved != null:
+        return onSinkRemoved(_that.index);
+      case OnSourceChangedResponse() when onSourceChanged != null:
+        return onSourceChanged(_that.source);
+      case OnSourceRemovedResponse() when onSourceRemoved != null:
+        return onSourceRemoved(_that.index);
+      case OnSourceOutputChangedResponse() when onSourceOutputChanged != null:
+        return onSourceOutputChanged(_that.sourceOutput);
+      case OnSourceOutputRemovedResponse() when onSourceOutputRemoved != null:
+        return onSourceOutputRemoved(_that.index);
+      case OnSinkListResponse() when onSinkList != null:
+        return onSinkList(_that.requestId, _that.list);
+      case OnSourceListResponse() when onSourceList != null:
+        return onSourceList(_that.requestId, _that.list);
+      case OnSourceOutputListResponse() when onSourceOutputList != null:
+        return onSourceOutputList(_that.requestId, _that.list);
+      case OnServerInfoResponse() when onServerInfo != null:
+        return onServerInfo(_that.requestId, _that.info);
+      case SetSinkVolumeResponse() when setSinkVolume != null:
+        return setSinkVolume(_that.requestId);
+      case SetSourceVolumeResponse() when setSourceVolume != null:
+        return setSourceVolume(_that.requestId);
+      case SetSinkMuteResponse() when setSinkMute != null:
+        return setSinkMute(_that.requestId);
+      case SetSourceMuteResponse() when setSourceMute != null:
+        return setSourceMute(_that.requestId);
+      case SetDefaultSinkResponse() when setDefaultSink != null:
+        return setDefaultSink(_that.requestId);
+      case SetDefaultSourceResponse() when setDefaultSource != null:
+        return setDefaultSource(_that.requestId);
+      case _:
+        return orElse();
+    }
+  }
+
+  /// A `switch`-like method, using callbacks.
+  ///
+  /// As opposed to `map`, this offers destructuring.
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case Subclass2(:final field2):
+  ///     return ...;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function() ready,
+    required TResult Function(PulseAudioServerInfo serverInfo)
+        onServerInfoChanged,
+    required TResult Function(PulseAudioSink sink) onSinkChanged,
+    required TResult Function(int index) onSinkRemoved,
+    required TResult Function(PulseAudioSource source) onSourceChanged,
+    required TResult Function(int index) onSourceRemoved,
+    required TResult Function(PulseAudioSourceOutput sourceOutput)
+        onSourceOutputChanged,
+    required TResult Function(int index) onSourceOutputRemoved,
+    required TResult Function(int requestId, List<PulseAudioSink> list)
+        onSinkList,
+    required TResult Function(int requestId, List<PulseAudioSource> list)
+        onSourceList,
+    required TResult Function(int requestId, List<PulseAudioSourceOutput> list)
+        onSourceOutputList,
+    required TResult Function(int requestId, PulseAudioServerInfo info)
+        onServerInfo,
+    required TResult Function(int requestId) setSinkVolume,
+    required TResult Function(int requestId) setSourceVolume,
+    required TResult Function(int requestId) setSinkMute,
+    required TResult Function(int requestId) setSourceMute,
+    required TResult Function(int requestId) setDefaultSink,
+    required TResult Function(int requestId) setDefaultSource,
+  }) {
+    final _that = this;
+    switch (_that) {
+      case OnReadyResponse():
+        return ready();
+      case OnServerInfoChangedResponse():
+        return onServerInfoChanged(_that.serverInfo);
+      case OnSinkChangedResponse():
+        return onSinkChanged(_that.sink);
+      case OnSinkRemovedResponse():
+        return onSinkRemoved(_that.index);
+      case OnSourceChangedResponse():
+        return onSourceChanged(_that.source);
+      case OnSourceRemovedResponse():
+        return onSourceRemoved(_that.index);
+      case OnSourceOutputChangedResponse():
+        return onSourceOutputChanged(_that.sourceOutput);
+      case OnSourceOutputRemovedResponse():
+        return onSourceOutputRemoved(_that.index);
+      case OnSinkListResponse():
+        return onSinkList(_that.requestId, _that.list);
+      case OnSourceListResponse():
+        return onSourceList(_that.requestId, _that.list);
+      case OnSourceOutputListResponse():
+        return onSourceOutputList(_that.requestId, _that.list);
+      case OnServerInfoResponse():
+        return onServerInfo(_that.requestId, _that.info);
+      case SetSinkVolumeResponse():
+        return setSinkVolume(_that.requestId);
+      case SetSourceVolumeResponse():
+        return setSourceVolume(_that.requestId);
+      case SetSinkMuteResponse():
+        return setSinkMute(_that.requestId);
+      case SetSourceMuteResponse():
+        return setSourceMute(_that.requestId);
+      case SetDefaultSinkResponse():
+        return setDefaultSink(_that.requestId);
+      case SetDefaultSourceResponse():
+        return setDefaultSource(_that.requestId);
+    }
+  }
+
+  /// A variant of `when` that fallback to returning `null`
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case _:
+  ///     return null;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function()? ready,
+    TResult? Function(PulseAudioServerInfo serverInfo)? onServerInfoChanged,
+    TResult? Function(PulseAudioSink sink)? onSinkChanged,
+    TResult? Function(int index)? onSinkRemoved,
+    TResult? Function(PulseAudioSource source)? onSourceChanged,
+    TResult? Function(int index)? onSourceRemoved,
+    TResult? Function(PulseAudioSourceOutput sourceOutput)?
+        onSourceOutputChanged,
+    TResult? Function(int index)? onSourceOutputRemoved,
+    TResult? Function(int requestId, List<PulseAudioSink> list)? onSinkList,
+    TResult? Function(int requestId, List<PulseAudioSource> list)? onSourceList,
+    TResult? Function(int requestId, List<PulseAudioSourceOutput> list)?
+        onSourceOutputList,
+    TResult? Function(int requestId, PulseAudioServerInfo info)? onServerInfo,
+    TResult? Function(int requestId)? setSinkVolume,
+    TResult? Function(int requestId)? setSourceVolume,
+    TResult? Function(int requestId)? setSinkMute,
+    TResult? Function(int requestId)? setSourceMute,
+    TResult? Function(int requestId)? setDefaultSink,
+    TResult? Function(int requestId)? setDefaultSource,
+  }) {
+    final _that = this;
+    switch (_that) {
+      case OnReadyResponse() when ready != null:
+        return ready();
+      case OnServerInfoChangedResponse() when onServerInfoChanged != null:
+        return onServerInfoChanged(_that.serverInfo);
+      case OnSinkChangedResponse() when onSinkChanged != null:
+        return onSinkChanged(_that.sink);
+      case OnSinkRemovedResponse() when onSinkRemoved != null:
+        return onSinkRemoved(_that.index);
+      case OnSourceChangedResponse() when onSourceChanged != null:
+        return onSourceChanged(_that.source);
+      case OnSourceRemovedResponse() when onSourceRemoved != null:
+        return onSourceRemoved(_that.index);
+      case OnSourceOutputChangedResponse() when onSourceOutputChanged != null:
+        return onSourceOutputChanged(_that.sourceOutput);
+      case OnSourceOutputRemovedResponse() when onSourceOutputRemoved != null:
+        return onSourceOutputRemoved(_that.index);
+      case OnSinkListResponse() when onSinkList != null:
+        return onSinkList(_that.requestId, _that.list);
+      case OnSourceListResponse() when onSourceList != null:
+        return onSourceList(_that.requestId, _that.list);
+      case OnSourceOutputListResponse() when onSourceOutputList != null:
+        return onSourceOutputList(_that.requestId, _that.list);
+      case OnServerInfoResponse() when onServerInfo != null:
+        return onServerInfo(_that.requestId, _that.info);
+      case SetSinkVolumeResponse() when setSinkVolume != null:
+        return setSinkVolume(_that.requestId);
+      case SetSourceVolumeResponse() when setSourceVolume != null:
+        return setSourceVolume(_that.requestId);
+      case SetSinkMuteResponse() when setSinkMute != null:
+        return setSinkMute(_that.requestId);
+      case SetSourceMuteResponse() when setSourceMute != null:
+        return setSourceMute(_that.requestId);
+      case SetDefaultSinkResponse() when setDefaultSink != null:
+        return setDefaultSink(_that.requestId);
+      case SetDefaultSourceResponse() when setDefaultSource != null:
+        return setDefaultSource(_that.requestId);
+      case _:
+        return null;
+    }
+  }
 }
 
 /// @nodoc
@@ -421,6 +897,151 @@ class _$OnSourceRemovedResponseCopyWithImpl<$Res>
 
 /// @nodoc
 
+class OnSourceOutputChangedResponse implements IsolateResponse {
+  const OnSourceOutputChangedResponse({required this.sourceOutput});
+
+  final PulseAudioSourceOutput sourceOutput;
+
+  /// Create a copy of IsolateResponse
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @pragma('vm:prefer-inline')
+  $OnSourceOutputChangedResponseCopyWith<OnSourceOutputChangedResponse>
+      get copyWith => _$OnSourceOutputChangedResponseCopyWithImpl<
+          OnSourceOutputChangedResponse>(this, _$identity);
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is OnSourceOutputChangedResponse &&
+            (identical(other.sourceOutput, sourceOutput) ||
+                other.sourceOutput == sourceOutput));
+  }
+
+  @override
+  int get hashCode => Object.hash(runtimeType, sourceOutput);
+
+  @override
+  String toString() {
+    return 'IsolateResponse.onSourceOutputChanged(sourceOutput: $sourceOutput)';
+  }
+}
+
+/// @nodoc
+abstract mixin class $OnSourceOutputChangedResponseCopyWith<$Res>
+    implements $IsolateResponseCopyWith<$Res> {
+  factory $OnSourceOutputChangedResponseCopyWith(
+          OnSourceOutputChangedResponse value,
+          $Res Function(OnSourceOutputChangedResponse) _then) =
+      _$OnSourceOutputChangedResponseCopyWithImpl;
+  @useResult
+  $Res call({PulseAudioSourceOutput sourceOutput});
+
+  $PulseAudioSourceOutputCopyWith<$Res> get sourceOutput;
+}
+
+/// @nodoc
+class _$OnSourceOutputChangedResponseCopyWithImpl<$Res>
+    implements $OnSourceOutputChangedResponseCopyWith<$Res> {
+  _$OnSourceOutputChangedResponseCopyWithImpl(this._self, this._then);
+
+  final OnSourceOutputChangedResponse _self;
+  final $Res Function(OnSourceOutputChangedResponse) _then;
+
+  /// Create a copy of IsolateResponse
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  $Res call({
+    Object? sourceOutput = null,
+  }) {
+    return _then(OnSourceOutputChangedResponse(
+      sourceOutput: null == sourceOutput
+          ? _self.sourceOutput
+          : sourceOutput // ignore: cast_nullable_to_non_nullable
+              as PulseAudioSourceOutput,
+    ));
+  }
+
+  /// Create a copy of IsolateResponse
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @pragma('vm:prefer-inline')
+  $PulseAudioSourceOutputCopyWith<$Res> get sourceOutput {
+    return $PulseAudioSourceOutputCopyWith<$Res>(_self.sourceOutput, (value) {
+      return _then(_self.copyWith(sourceOutput: value));
+    });
+  }
+}
+
+/// @nodoc
+
+class OnSourceOutputRemovedResponse implements IsolateResponse {
+  const OnSourceOutputRemovedResponse({required this.index});
+
+  final int index;
+
+  /// Create a copy of IsolateResponse
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @pragma('vm:prefer-inline')
+  $OnSourceOutputRemovedResponseCopyWith<OnSourceOutputRemovedResponse>
+      get copyWith => _$OnSourceOutputRemovedResponseCopyWithImpl<
+          OnSourceOutputRemovedResponse>(this, _$identity);
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is OnSourceOutputRemovedResponse &&
+            (identical(other.index, index) || other.index == index));
+  }
+
+  @override
+  int get hashCode => Object.hash(runtimeType, index);
+
+  @override
+  String toString() {
+    return 'IsolateResponse.onSourceOutputRemoved(index: $index)';
+  }
+}
+
+/// @nodoc
+abstract mixin class $OnSourceOutputRemovedResponseCopyWith<$Res>
+    implements $IsolateResponseCopyWith<$Res> {
+  factory $OnSourceOutputRemovedResponseCopyWith(
+          OnSourceOutputRemovedResponse value,
+          $Res Function(OnSourceOutputRemovedResponse) _then) =
+      _$OnSourceOutputRemovedResponseCopyWithImpl;
+  @useResult
+  $Res call({int index});
+}
+
+/// @nodoc
+class _$OnSourceOutputRemovedResponseCopyWithImpl<$Res>
+    implements $OnSourceOutputRemovedResponseCopyWith<$Res> {
+  _$OnSourceOutputRemovedResponseCopyWithImpl(this._self, this._then);
+
+  final OnSourceOutputRemovedResponse _self;
+  final $Res Function(OnSourceOutputRemovedResponse) _then;
+
+  /// Create a copy of IsolateResponse
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  $Res call({
+    Object? index = null,
+  }) {
+    return _then(OnSourceOutputRemovedResponse(
+      index: null == index
+          ? _self.index
+          : index // ignore: cast_nullable_to_non_nullable
+              as int,
+    ));
+  }
+}
+
+/// @nodoc
+
 class OnSinkListResponse implements IsolateResponse {
   const OnSinkListResponse(
       {required this.requestId, required final List<PulseAudioSink> list})
@@ -576,6 +1197,89 @@ class _$OnSourceListResponseCopyWithImpl<$Res>
           ? _self._list
           : list // ignore: cast_nullable_to_non_nullable
               as List<PulseAudioSource>,
+    ));
+  }
+}
+
+/// @nodoc
+
+class OnSourceOutputListResponse implements IsolateResponse {
+  const OnSourceOutputListResponse(
+      {required this.requestId,
+      required final List<PulseAudioSourceOutput> list})
+      : _list = list;
+
+  final int requestId;
+  final List<PulseAudioSourceOutput> _list;
+  List<PulseAudioSourceOutput> get list {
+    if (_list is EqualUnmodifiableListView) return _list;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_list);
+  }
+
+  /// Create a copy of IsolateResponse
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @pragma('vm:prefer-inline')
+  $OnSourceOutputListResponseCopyWith<OnSourceOutputListResponse>
+      get copyWith =>
+          _$OnSourceOutputListResponseCopyWithImpl<OnSourceOutputListResponse>(
+              this, _$identity);
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is OnSourceOutputListResponse &&
+            (identical(other.requestId, requestId) ||
+                other.requestId == requestId) &&
+            const DeepCollectionEquality().equals(other._list, _list));
+  }
+
+  @override
+  int get hashCode => Object.hash(
+      runtimeType, requestId, const DeepCollectionEquality().hash(_list));
+
+  @override
+  String toString() {
+    return 'IsolateResponse.onSourceOutputList(requestId: $requestId, list: $list)';
+  }
+}
+
+/// @nodoc
+abstract mixin class $OnSourceOutputListResponseCopyWith<$Res>
+    implements $IsolateResponseCopyWith<$Res> {
+  factory $OnSourceOutputListResponseCopyWith(OnSourceOutputListResponse value,
+          $Res Function(OnSourceOutputListResponse) _then) =
+      _$OnSourceOutputListResponseCopyWithImpl;
+  @useResult
+  $Res call({int requestId, List<PulseAudioSourceOutput> list});
+}
+
+/// @nodoc
+class _$OnSourceOutputListResponseCopyWithImpl<$Res>
+    implements $OnSourceOutputListResponseCopyWith<$Res> {
+  _$OnSourceOutputListResponseCopyWithImpl(this._self, this._then);
+
+  final OnSourceOutputListResponse _self;
+  final $Res Function(OnSourceOutputListResponse) _then;
+
+  /// Create a copy of IsolateResponse
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  $Res call({
+    Object? requestId = null,
+    Object? list = null,
+  }) {
+    return _then(OnSourceOutputListResponse(
+      requestId: null == requestId
+          ? _self.requestId
+          : requestId // ignore: cast_nullable_to_non_nullable
+              as int,
+      list: null == list
+          ? _self._list
+          : list // ignore: cast_nullable_to_non_nullable
+              as List<PulseAudioSourceOutput>,
     ));
   }
 }

@@ -10,6 +10,7 @@ import 'package:pulseaudio/src/model/isolate_response.dart';
 import 'package:pulseaudio/src/model/server_info.dart';
 import 'package:pulseaudio/src/model/sink.dart';
 import 'package:pulseaudio/src/model/source.dart';
+import 'package:pulseaudio/src/model/source_output.dart';
 
 final PulseAudioBindings pa =
     PulseAudioBindings(DynamicLibrary.open('libpulse.so.0'));
@@ -80,6 +81,9 @@ class PulseIsolate {
           break;
         case GetSourceListRequest():
           _getSourceList(message.requestId);
+          break;
+        case GetSourceOutputListRequest():
+          _getSourceOutputList(message.requestId);
           break;
         case GetServerInfoRequest():
           _getServerInfo(message.requestId);
@@ -266,6 +270,41 @@ class PulseIsolate {
         list: [...response.list, PulseAudioSource.fromNative(source.ref)]);
   }
 
+  static void _getSourceOutputList(int requestId) {
+    final requestIdNative = calloc<Int>()..value = requestId;
+
+    _instance!.responsePerIdMap[requestId] =
+        OnSourceOutputListResponse(requestId: requestId, list: []);
+    final operation = pa.pa_context_get_source_output_info_list(
+      _instance!.context,
+      Pointer.fromFunction(_onSourceOutputListInfo),
+      requestIdNative.cast(),
+    );
+
+    _instance!.operationCallbackMap[operation] = () {
+      _instance!._sendPort.send(_instance!.responsePerIdMap[requestId]!);
+      calloc.free(requestIdNative);
+    };
+  }
+
+  static void _onSourceOutputListInfo(
+    Pointer<pa_context> context,
+    Pointer<pa_source_output_info> sourceOutput,
+    int eol,
+    Pointer<Void> userdata,
+  ) {
+    // The list ends (eol > 0) or fails (eol < 0) with a call carrying nothing.
+    if (eol != 0 || sourceOutput == nullptr) return;
+    final requestId = userdata.cast<Int>().value;
+    final response =
+        _instance!.responsePerIdMap[requestId]! as OnSourceOutputListResponse;
+
+    _instance!.responsePerIdMap[requestId] = response.copyWith(list: [
+      ...response.list,
+      PulseAudioSourceOutput.fromNative(sourceOutput.ref)
+    ]);
+  }
+
   static void _getServerInfo(int requestId) {
     final requestIdNative = calloc<Int>()
       ..value = requestId; // Allocate memory explicitly
@@ -329,6 +368,17 @@ class PulseIsolate {
     }
   }
 
+  static void _onSourceOutputInfoChanged(
+    Pointer<pa_context> context,
+    Pointer<pa_source_output_info> sourceOutput,
+    int eol,
+    Pointer<Void> userdata,
+  ) {
+    if (eol != 0 || sourceOutput == nullptr) return;
+    _instance!._sendPort.send(IsolateResponse.onSourceOutputChanged(
+        sourceOutput: PulseAudioSourceOutput.fromNative(sourceOutput.ref)));
+  }
+
   static void _onSubscribe(
     Pointer<pa_context> context,
     int type,
@@ -370,6 +420,20 @@ class PulseIsolate {
             context,
             idx,
             Pointer.fromFunction(_onSourceInfoChanged),
+            userdata,
+          );
+        }
+        break;
+
+      case PA_SUBSCRIPTION_EVENT_SOURCE_OUTPUT:
+        if (eventType == PA_SUBSCRIPTION_EVENT_REMOVE) {
+          _instance!._sendPort
+              .send(IsolateResponse.onSourceOutputRemoved(index: idx));
+        } else {
+          op = pa.pa_context_get_source_output_info(
+            context,
+            idx,
+            Pointer.fromFunction(_onSourceOutputInfoChanged),
             userdata,
           );
         }

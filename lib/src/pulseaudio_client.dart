@@ -25,6 +25,7 @@ import 'package:pulseaudio/src/model/isolate_response.dart';
 import 'package:pulseaudio/src/model/server_info.dart';
 import 'package:pulseaudio/src/model/sink.dart';
 import 'package:pulseaudio/src/model/source.dart';
+import 'package:pulseaudio/src/model/source_output.dart';
 import 'package:pulseaudio/src/pulse_isolate.dart';
 
 /// A class for interacting with the PulseAudio sound server.
@@ -72,6 +73,18 @@ class PulseAudioClient {
       .map((message) {
         return message.source;
       });
+
+  /// Stream of [PulseAudioSourceOutput], when one is added or changed
+  Stream<PulseAudioSourceOutput> get onSourceOutputChanged => _broadcastStream
+      .where((message) => message is OnSourceOutputChangedResponse)
+      .cast<OnSourceOutputChangedResponse>()
+      .map((message) => message.sourceOutput);
+
+  /// When a source output is removed
+  Stream<int> get onSourceOutputRemoved => _broadcastStream
+      .where((message) => message is OnSourceOutputRemovedResponse)
+      .cast<OnSourceOutputRemovedResponse>()
+      .map((message) => message.index);
 
   /// When a sink is removed
   Stream<int> get onSinkRemoved => _broadcastStream
@@ -197,6 +210,19 @@ class PulseAudioClient {
     final response = await _broadcastStream.firstWhere((message) =>
             message is OnSourceListResponse && message.requestId == requestId)
         as OnSourceListResponse;
+    return response.list;
+  }
+
+  /// Get Lists of [PulseAudioSourceOutput]
+  Future<List<PulseAudioSourceOutput>> getSourceOutputList() async {
+    if (!_initializedCompleter.isCompleted) {
+      throw Exception("PulseAudio is not initialized");
+    }
+    final requestId = newRequestId;
+    _send(IsolateRequest.getSourceOutputList(requestId: requestId));
+    final response = await _broadcastStream.firstWhere((message) =>
+        message is OnSourceOutputListResponse &&
+        message.requestId == requestId) as OnSourceOutputListResponse;
     return response.list;
   }
 

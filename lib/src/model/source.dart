@@ -16,6 +16,9 @@ abstract class PulseAudioSource with _$PulseAudioSource {
     required bool mute,
     required double volume,
     @Default(true) bool available,
+
+    /// Whether the source captures what a sink plays.
+    @Default(false) bool isMonitor,
   }) = _PulseAudioSource;
 
   factory PulseAudioSource.fromNative(pa_source_info source) {
@@ -33,6 +36,7 @@ abstract class PulseAudioSource with _$PulseAudioSource {
       mute: source.mute == 1,
       volume: volumeAvg,
       available: _hasAvailablePort(source),
+      isMonitor: source.monitor_of_sink != PA_INVALID_INDEX,
     );
   }
 }

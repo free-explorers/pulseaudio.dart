@@ -8,6 +8,8 @@ sealed class IsolateRequest with _$IsolateRequest {
       GetSinkListRequest;
   const factory IsolateRequest.getSourceList({required int requestId}) =
       GetSourceListRequest;
+  const factory IsolateRequest.getSourceOutputList({required int requestId}) =
+      GetSourceOutputListRequest;
   const factory IsolateRequest.getServerInfo({required int requestId}) =
       GetServerInfoRequest;
   const factory IsolateRequest.setSinkVolume(

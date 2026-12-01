@@ -18,4 +18,5 @@ library pulseaudio;
 export 'src/model/server_info.dart';
 export 'src/model/sink.dart';
 export 'src/model/source.dart';
+export 'src/model/source_output.dart';
 export 'src/pulseaudio_client.dart';

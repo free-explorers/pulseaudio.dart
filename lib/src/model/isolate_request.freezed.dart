@@ -1,6 +1,5 @@
-// dart format width=80
-// coverage:ignore-file
 // GENERATED CODE - DO NOT MODIFY BY HAND
+// coverage:ignore-file
 // ignore_for_file: type=lint
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
@@ -73,6 +72,351 @@ class _$IsolateRequestCopyWithImpl<$Res>
           : requestId // ignore: cast_nullable_to_non_nullable
               as int,
     ));
+  }
+}
+
+/// Adds pattern-matching-related methods to [IsolateRequest].
+extension IsolateRequestPatterns on IsolateRequest {
+  /// A variant of `map` that fallback to returning `orElse`.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case _:
+  ///     return orElse();
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(GetSinkListRequest value)? getSinkList,
+    TResult Function(GetSourceListRequest value)? getSourceList,
+    TResult Function(GetSourceOutputListRequest value)? getSourceOutputList,
+    TResult Function(GetServerInfoRequest value)? getServerInfo,
+    TResult Function(SetSinkVolumeRequest value)? setSinkVolume,
+    TResult Function(SetSourceVolumeRequest value)? setSourceVolume,
+    TResult Function(SetSinkMuteRequest value)? setSinkMute,
+    TResult Function(SetSourceMuteRequest value)? setSourceMute,
+    TResult Function(SetDefaultSinkRequest value)? setDefaultSink,
+    TResult Function(SetDefaultSourceRequest value)? setDefaultSource,
+    TResult Function(DisposeRequest value)? dispose,
+    required TResult orElse(),
+  }) {
+    final _that = this;
+    switch (_that) {
+      case GetSinkListRequest() when getSinkList != null:
+        return getSinkList(_that);
+      case GetSourceListRequest() when getSourceList != null:
+        return getSourceList(_that);
+      case GetSourceOutputListRequest() when getSourceOutputList != null:
+        return getSourceOutputList(_that);
+      case GetServerInfoRequest() when getServerInfo != null:
+        return getServerInfo(_that);
+      case SetSinkVolumeRequest() when setSinkVolume != null:
+        return setSinkVolume(_that);
+      case SetSourceVolumeRequest() when setSourceVolume != null:
+        return setSourceVolume(_that);
+      case SetSinkMuteRequest() when setSinkMute != null:
+        return setSinkMute(_that);
+      case SetSourceMuteRequest() when setSourceMute != null:
+        return setSourceMute(_that);
+      case SetDefaultSinkRequest() when setDefaultSink != null:
+        return setDefaultSink(_that);
+      case SetDefaultSourceRequest() when setDefaultSource != null:
+        return setDefaultSource(_that);
+      case DisposeRequest() when dispose != null:
+        return dispose(_that);
+      case _:
+        return orElse();
+    }
+  }
+
+  /// A `switch`-like method, using callbacks.
+  ///
+  /// Callbacks receives the raw object, upcasted.
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case final Subclass2 value:
+  ///     return ...;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(GetSinkListRequest value) getSinkList,
+    required TResult Function(GetSourceListRequest value) getSourceList,
+    required TResult Function(GetSourceOutputListRequest value)
+        getSourceOutputList,
+    required TResult Function(GetServerInfoRequest value) getServerInfo,
+    required TResult Function(SetSinkVolumeRequest value) setSinkVolume,
+    required TResult Function(SetSourceVolumeRequest value) setSourceVolume,
+    required TResult Function(SetSinkMuteRequest value) setSinkMute,
+    required TResult Function(SetSourceMuteRequest value) setSourceMute,
+    required TResult Function(SetDefaultSinkRequest value) setDefaultSink,
+    required TResult Function(SetDefaultSourceRequest value) setDefaultSource,
+    required TResult Function(DisposeRequest value) dispose,
+  }) {
+    final _that = this;
+    switch (_that) {
+      case GetSinkListRequest():
+        return getSinkList(_that);
+      case GetSourceListRequest():
+        return getSourceList(_that);
+      case GetSourceOutputListRequest():
+        return getSourceOutputList(_that);
+      case GetServerInfoRequest():
+        return getServerInfo(_that);
+      case SetSinkVolumeRequest():
+        return setSinkVolume(_that);
+      case SetSourceVolumeRequest():
+        return setSourceVolume(_that);
+      case SetSinkMuteRequest():
+        return setSinkMute(_that);
+      case SetSourceMuteRequest():
+        return setSourceMute(_that);
+      case SetDefaultSinkRequest():
+        return setDefaultSink(_that);
+      case SetDefaultSourceRequest():
+        return setDefaultSource(_that);
+      case DisposeRequest():
+        return dispose(_that);
+    }
+  }
+
+  /// A variant of `map` that fallback to returning `null`.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case _:
+  ///     return null;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(GetSinkListRequest value)? getSinkList,
+    TResult? Function(GetSourceListRequest value)? getSourceList,
+    TResult? Function(GetSourceOutputListRequest value)? getSourceOutputList,
+    TResult? Function(GetServerInfoRequest value)? getServerInfo,
+    TResult? Function(SetSinkVolumeRequest value)? setSinkVolume,
+    TResult? Function(SetSourceVolumeRequest value)? setSourceVolume,
+    TResult? Function(SetSinkMuteRequest value)? setSinkMute,
+    TResult? Function(SetSourceMuteRequest value)? setSourceMute,
+    TResult? Function(SetDefaultSinkRequest value)? setDefaultSink,
+    TResult? Function(SetDefaultSourceRequest value)? setDefaultSource,
+    TResult? Function(DisposeRequest value)? dispose,
+  }) {
+    final _that = this;
+    switch (_that) {
+      case GetSinkListRequest() when getSinkList != null:
+        return getSinkList(_that);
+      case GetSourceListRequest() when getSourceList != null:
+        return getSourceList(_that);
+      case GetSourceOutputListRequest() when getSourceOutputList != null:
+        return getSourceOutputList(_that);
+      case GetServerInfoRequest() when getServerInfo != null:
+        return getServerInfo(_that);
+      case SetSinkVolumeRequest() when setSinkVolume != null:
+        return setSinkVolume(_that);
+      case SetSourceVolumeRequest() when setSourceVolume != null:
+        return setSourceVolume(_that);
+      case SetSinkMuteRequest() when setSinkMute != null:
+        return setSinkMute(_that);
+      case SetSourceMuteRequest() when setSourceMute != null:
+        return setSourceMute(_that);
+      case SetDefaultSinkRequest() when setDefaultSink != null:
+        return setDefaultSink(_that);
+      case SetDefaultSourceRequest() when setDefaultSource != null:
+        return setDefaultSource(_that);
+      case DisposeRequest() when dispose != null:
+        return dispose(_that);
+      case _:
+        return null;
+    }
+  }
+
+  /// A variant of `when` that fallback to an `orElse` callback.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case _:
+  ///     return orElse();
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function(int requestId)? getSinkList,
+    TResult Function(int requestId)? getSourceList,
+    TResult Function(int requestId)? getSourceOutputList,
+    TResult Function(int requestId)? getServerInfo,
+    TResult Function(int requestId, String sinkName, double volume)?
+        setSinkVolume,
+    TResult Function(int requestId, String sourceName, double volume)?
+        setSourceVolume,
+    TResult Function(int requestId, String sinkName, bool mute)? setSinkMute,
+    TResult Function(int requestId, String sourceName, bool mute)?
+        setSourceMute,
+    TResult Function(int requestId, String sinkName)? setDefaultSink,
+    TResult Function(int requestId, String sourceName)? setDefaultSource,
+    TResult Function(int requestId)? dispose,
+    required TResult orElse(),
+  }) {
+    final _that = this;
+    switch (_that) {
+      case GetSinkListRequest() when getSinkList != null:
+        return getSinkList(_that.requestId);
+      case GetSourceListRequest() when getSourceList != null:
+        return getSourceList(_that.requestId);
+      case GetSourceOutputListRequest() when getSourceOutputList != null:
+        return getSourceOutputList(_that.requestId);
+      case GetServerInfoRequest() when getServerInfo != null:
+        return getServerInfo(_that.requestId);
+      case SetSinkVolumeRequest() when setSinkVolume != null:
+        return setSinkVolume(_that.requestId, _that.sinkName, _that.volume);
+      case SetSourceVolumeRequest() when setSourceVolume != null:
+        return setSourceVolume(_that.requestId, _that.sourceName, _that.volume);
+      case SetSinkMuteRequest() when setSinkMute != null:
+        return setSinkMute(_that.requestId, _that.sinkName, _that.mute);
+      case SetSourceMuteRequest() when setSourceMute != null:
+        return setSourceMute(_that.requestId, _that.sourceName, _that.mute);
+      case SetDefaultSinkRequest() when setDefaultSink != null:
+        return setDefaultSink(_that.requestId, _that.sinkName);
+      case SetDefaultSourceRequest() when setDefaultSource != null:
+        return setDefaultSource(_that.requestId, _that.sourceName);
+      case DisposeRequest() when dispose != null:
+        return dispose(_that.requestId);
+      case _:
+        return orElse();
+    }
+  }
+
+  /// A `switch`-like method, using callbacks.
+  ///
+  /// As opposed to `map`, this offers destructuring.
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case Subclass2(:final field2):
+  ///     return ...;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function(int requestId) getSinkList,
+    required TResult Function(int requestId) getSourceList,
+    required TResult Function(int requestId) getSourceOutputList,
+    required TResult Function(int requestId) getServerInfo,
+    required TResult Function(int requestId, String sinkName, double volume)
+        setSinkVolume,
+    required TResult Function(int requestId, String sourceName, double volume)
+        setSourceVolume,
+    required TResult Function(int requestId, String sinkName, bool mute)
+        setSinkMute,
+    required TResult Function(int requestId, String sourceName, bool mute)
+        setSourceMute,
+    required TResult Function(int requestId, String sinkName) setDefaultSink,
+    required TResult Function(int requestId, String sourceName)
+        setDefaultSource,
+    required TResult Function(int requestId) dispose,
+  }) {
+    final _that = this;
+    switch (_that) {
+      case GetSinkListRequest():
+        return getSinkList(_that.requestId);
+      case GetSourceListRequest():
+        return getSourceList(_that.requestId);
+      case GetSourceOutputListRequest():
+        return getSourceOutputList(_that.requestId);
+      case GetServerInfoRequest():
+        return getServerInfo(_that.requestId);
+      case SetSinkVolumeRequest():
+        return setSinkVolume(_that.requestId, _that.sinkName, _that.volume);
+      case SetSourceVolumeRequest():
+        return setSourceVolume(_that.requestId, _that.sourceName, _that.volume);
+      case SetSinkMuteRequest():
+        return setSinkMute(_that.requestId, _that.sinkName, _that.mute);
+      case SetSourceMuteRequest():
+        return setSourceMute(_that.requestId, _that.sourceName, _that.mute);
+      case SetDefaultSinkRequest():
+        return setDefaultSink(_that.requestId, _that.sinkName);
+      case SetDefaultSourceRequest():
+        return setDefaultSource(_that.requestId, _that.sourceName);
+      case DisposeRequest():
+        return dispose(_that.requestId);
+    }
+  }
+
+  /// A variant of `when` that fallback to returning `null`
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case _:
+  ///     return null;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function(int requestId)? getSinkList,
+    TResult? Function(int requestId)? getSourceList,
+    TResult? Function(int requestId)? getSourceOutputList,
+    TResult? Function(int requestId)? getServerInfo,
+    TResult? Function(int requestId, String sinkName, double volume)?
+        setSinkVolume,
+    TResult? Function(int requestId, String sourceName, double volume)?
+        setSourceVolume,
+    TResult? Function(int requestId, String sinkName, bool mute)? setSinkMute,
+    TResult? Function(int requestId, String sourceName, bool mute)?
+        setSourceMute,
+    TResult? Function(int requestId, String sinkName)? setDefaultSink,
+    TResult? Function(int requestId, String sourceName)? setDefaultSource,
+    TResult? Function(int requestId)? dispose,
+  }) {
+    final _that = this;
+    switch (_that) {
+      case GetSinkListRequest() when getSinkList != null:
+        return getSinkList(_that.requestId);
+      case GetSourceListRequest() when getSourceList != null:
+        return getSourceList(_that.requestId);
+      case GetSourceOutputListRequest() when getSourceOutputList != null:
+        return getSourceOutputList(_that.requestId);
+      case GetServerInfoRequest() when getServerInfo != null:
+        return getServerInfo(_that.requestId);
+      case SetSinkVolumeRequest() when setSinkVolume != null:
+        return setSinkVolume(_that.requestId, _that.sinkName, _that.volume);
+      case SetSourceVolumeRequest() when setSourceVolume != null:
+        return setSourceVolume(_that.requestId, _that.sourceName, _that.volume);
+      case SetSinkMuteRequest() when setSinkMute != null:
+        return setSinkMute(_that.requestId, _that.sinkName, _that.mute);
+      case SetSourceMuteRequest() when setSourceMute != null:
+        return setSourceMute(_that.requestId, _that.sourceName, _that.mute);
+      case SetDefaultSinkRequest() when setDefaultSink != null:
+        return setDefaultSink(_that.requestId, _that.sinkName);
+      case SetDefaultSourceRequest() when setDefaultSource != null:
+        return setDefaultSource(_that.requestId, _that.sourceName);
+      case DisposeRequest() when dispose != null:
+        return dispose(_that.requestId);
+      case _:
+        return null;
+    }
   }
 }
 
@@ -207,6 +551,77 @@ class _$GetSourceListRequestCopyWithImpl<$Res>
     Object? requestId = null,
   }) {
     return _then(GetSourceListRequest(
+      requestId: null == requestId
+          ? _self.requestId
+          : requestId // ignore: cast_nullable_to_non_nullable
+              as int,
+    ));
+  }
+}
+
+/// @nodoc
+
+class GetSourceOutputListRequest implements IsolateRequest {
+  const GetSourceOutputListRequest({required this.requestId});
+
+  @override
+  final int requestId;
+
+  /// Create a copy of IsolateRequest
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @pragma('vm:prefer-inline')
+  $GetSourceOutputListRequestCopyWith<GetSourceOutputListRequest>
+      get copyWith =>
+          _$GetSourceOutputListRequestCopyWithImpl<GetSourceOutputListRequest>(
+              this, _$identity);
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is GetSourceOutputListRequest &&
+            (identical(other.requestId, requestId) ||
+                other.requestId == requestId));
+  }
+
+  @override
+  int get hashCode => Object.hash(runtimeType, requestId);
+
+  @override
+  String toString() {
+    return 'IsolateRequest.getSourceOutputList(requestId: $requestId)';
+  }
+}
+
+/// @nodoc
+abstract mixin class $GetSourceOutputListRequestCopyWith<$Res>
+    implements $IsolateRequestCopyWith<$Res> {
+  factory $GetSourceOutputListRequestCopyWith(GetSourceOutputListRequest value,
+          $Res Function(GetSourceOutputListRequest) _then) =
+      _$GetSourceOutputListRequestCopyWithImpl;
+  @override
+  @useResult
+  $Res call({int requestId});
+}
+
+/// @nodoc
+class _$GetSourceOutputListRequestCopyWithImpl<$Res>
+    implements $GetSourceOutputListRequestCopyWith<$Res> {
+  _$GetSourceOutputListRequestCopyWithImpl(this._self, this._then);
+
+  final GetSourceOutputListRequest _self;
+  final $Res Function(GetSourceOutputListRequest) _then;
+
+  /// Create a copy of IsolateRequest
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @pragma('vm:prefer-inline')
+  $Res call({
+    Object? requestId = null,
+  }) {
+    return _then(GetSourceOutputListRequest(
       requestId: null == requestId
           ? _self.requestId
           : requestId // ignore: cast_nullable_to_non_nullable

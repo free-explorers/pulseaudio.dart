@@ -1,3 +1,8 @@
+## 0.0.13
+* expose the source outputs, the streams recording from a source, with
+  `getSourceOutputList`, `onSourceOutputChanged` and `onSourceOutputRemoved`
+* expose `isMonitor` on sources
+
 ## 0.0.12
 * bound the wait for PulseAudio events to 100 ms in debug builds, so a hot reload
   no longer hangs until the next event; profile and release builds still wait

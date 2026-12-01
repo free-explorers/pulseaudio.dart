@@ -2,6 +2,7 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:pulseaudio/src/model/server_info.dart';
 import 'package:pulseaudio/src/model/sink.dart';
 import 'package:pulseaudio/src/model/source.dart';
+import 'package:pulseaudio/src/model/source_output.dart';
 
 part 'isolate_response.freezed.dart';
 
@@ -18,12 +19,20 @@ sealed class IsolateResponse with _$IsolateResponse {
       {required PulseAudioSource source}) = OnSourceChangedResponse;
   const factory IsolateResponse.onSourceRemoved({required int index}) =
       OnSourceRemovedResponse;
+  const factory IsolateResponse.onSourceOutputChanged(
+          {required PulseAudioSourceOutput sourceOutput}) =
+      OnSourceOutputChangedResponse;
+  const factory IsolateResponse.onSourceOutputRemoved({required int index}) =
+      OnSourceOutputRemovedResponse;
   const factory IsolateResponse.onSinkList(
       {required int requestId,
       required List<PulseAudioSink> list}) = OnSinkListResponse;
   const factory IsolateResponse.onSourceList(
       {required int requestId,
       required List<PulseAudioSource> list}) = OnSourceListResponse;
+  const factory IsolateResponse.onSourceOutputList(
+      {required int requestId,
+      required List<PulseAudioSourceOutput> list}) = OnSourceOutputListResponse;
   const factory IsolateResponse.onServerInfo(
       {required int requestId,
       required PulseAudioServerInfo info}) = OnServerInfoResponse;

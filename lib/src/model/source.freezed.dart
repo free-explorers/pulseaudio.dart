@@ -1,6 +1,5 @@
-// dart format width=80
-// coverage:ignore-file
 // GENERATED CODE - DO NOT MODIFY BY HAND
+// coverage:ignore-file
 // ignore_for_file: type=lint
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
@@ -22,6 +21,9 @@ mixin _$PulseAudioSource {
   double get volume;
   bool get available;
 
+  /// Whether the source captures what a sink plays.
+  bool get isMonitor;
+
   /// Create a copy of PulseAudioSource
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
@@ -42,16 +44,18 @@ mixin _$PulseAudioSource {
             (identical(other.mute, mute) || other.mute == mute) &&
             (identical(other.volume, volume) || other.volume == volume) &&
             (identical(other.available, available) ||
-                other.available == available));
+                other.available == available) &&
+            (identical(other.isMonitor, isMonitor) ||
+                other.isMonitor == isMonitor));
   }
 
   @override
-  int get hashCode => Object.hash(
-      runtimeType, index, name, description, mute, volume, available);
+  int get hashCode => Object.hash(runtimeType, index, name, description, mute,
+      volume, available, isMonitor);
 
   @override
   String toString() {
-    return 'PulseAudioSource(index: $index, name: $name, description: $description, mute: $mute, volume: $volume, available: $available)';
+    return 'PulseAudioSource(index: $index, name: $name, description: $description, mute: $mute, volume: $volume, available: $available, isMonitor: $isMonitor)';
   }
 }
 
@@ -67,7 +71,8 @@ abstract mixin class $PulseAudioSourceCopyWith<$Res> {
       String description,
       bool mute,
       double volume,
-      bool available});
+      bool available,
+      bool isMonitor});
 }
 
 /// @nodoc
@@ -89,6 +94,7 @@ class _$PulseAudioSourceCopyWithImpl<$Res>
     Object? mute = null,
     Object? volume = null,
     Object? available = null,
+    Object? isMonitor = null,
   }) {
     return _then(_self.copyWith(
       index: null == index
@@ -115,7 +121,177 @@ class _$PulseAudioSourceCopyWithImpl<$Res>
           ? _self.available
           : available // ignore: cast_nullable_to_non_nullable
               as bool,
+      isMonitor: null == isMonitor
+          ? _self.isMonitor
+          : isMonitor // ignore: cast_nullable_to_non_nullable
+              as bool,
     ));
+  }
+}
+
+/// Adds pattern-matching-related methods to [PulseAudioSource].
+extension PulseAudioSourcePatterns on PulseAudioSource {
+  /// A variant of `map` that fallback to returning `orElse`.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case _:
+  ///     return orElse();
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>(
+    TResult Function(_PulseAudioSource value)? $default, {
+    required TResult orElse(),
+  }) {
+    final _that = this;
+    switch (_that) {
+      case _PulseAudioSource() when $default != null:
+        return $default(_that);
+      case _:
+        return orElse();
+    }
+  }
+
+  /// A `switch`-like method, using callbacks.
+  ///
+  /// Callbacks receives the raw object, upcasted.
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case final Subclass2 value:
+  ///     return ...;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>(
+    TResult Function(_PulseAudioSource value) $default,
+  ) {
+    final _that = this;
+    switch (_that) {
+      case _PulseAudioSource():
+        return $default(_that);
+      case _:
+        throw StateError('Unexpected subclass');
+    }
+  }
+
+  /// A variant of `map` that fallback to returning `null`.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case _:
+  ///     return null;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>(
+    TResult? Function(_PulseAudioSource value)? $default,
+  ) {
+    final _that = this;
+    switch (_that) {
+      case _PulseAudioSource() when $default != null:
+        return $default(_that);
+      case _:
+        return null;
+    }
+  }
+
+  /// A variant of `when` that fallback to an `orElse` callback.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case _:
+  ///     return orElse();
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>(
+    TResult Function(int index, String name, String description, bool mute,
+            double volume, bool available, bool isMonitor)?
+        $default, {
+    required TResult orElse(),
+  }) {
+    final _that = this;
+    switch (_that) {
+      case _PulseAudioSource() when $default != null:
+        return $default(_that.index, _that.name, _that.description, _that.mute,
+            _that.volume, _that.available, _that.isMonitor);
+      case _:
+        return orElse();
+    }
+  }
+
+  /// A `switch`-like method, using callbacks.
+  ///
+  /// As opposed to `map`, this offers destructuring.
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case Subclass2(:final field2):
+  ///     return ...;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>(
+    TResult Function(int index, String name, String description, bool mute,
+            double volume, bool available, bool isMonitor)
+        $default,
+  ) {
+    final _that = this;
+    switch (_that) {
+      case _PulseAudioSource():
+        return $default(_that.index, _that.name, _that.description, _that.mute,
+            _that.volume, _that.available, _that.isMonitor);
+      case _:
+        throw StateError('Unexpected subclass');
+    }
+  }
+
+  /// A variant of `when` that fallback to returning `null`
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case _:
+  ///     return null;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>(
+    TResult? Function(int index, String name, String description, bool mute,
+            double volume, bool available, bool isMonitor)?
+        $default,
+  ) {
+    final _that = this;
+    switch (_that) {
+      case _PulseAudioSource() when $default != null:
+        return $default(_that.index, _that.name, _that.description, _that.mute,
+            _that.volume, _that.available, _that.isMonitor);
+      case _:
+        return null;
+    }
   }
 }
 
@@ -128,7 +304,8 @@ class _PulseAudioSource implements PulseAudioSource {
       required this.description,
       required this.mute,
       required this.volume,
-      this.available = true});
+      this.available = true,
+      this.isMonitor = false});
 
   @override
   final int index;
@@ -143,6 +320,11 @@ class _PulseAudioSource implements PulseAudioSource {
   @override
   @JsonKey()
   final bool available;
+
+  /// Whether the source captures what a sink plays.
+  @override
+  @JsonKey()
+  final bool isMonitor;
 
   /// Create a copy of PulseAudioSource
   /// with the given fields replaced by the non-null parameter values.
@@ -164,16 +346,18 @@ class _PulseAudioSource implements PulseAudioSource {
             (identical(other.mute, mute) || other.mute == mute) &&
             (identical(other.volume, volume) || other.volume == volume) &&
             (identical(other.available, available) ||
-                other.available == available));
+                other.available == available) &&
+            (identical(other.isMonitor, isMonitor) ||
+                other.isMonitor == isMonitor));
   }
 
   @override
-  int get hashCode => Object.hash(
-      runtimeType, index, name, description, mute, volume, available);
+  int get hashCode => Object.hash(runtimeType, index, name, description, mute,
+      volume, available, isMonitor);
 
   @override
   String toString() {
-    return 'PulseAudioSource(index: $index, name: $name, description: $description, mute: $mute, volume: $volume, available: $available)';
+    return 'PulseAudioSource(index: $index, name: $name, description: $description, mute: $mute, volume: $volume, available: $available, isMonitor: $isMonitor)';
   }
 }
 
@@ -191,7 +375,8 @@ abstract mixin class _$PulseAudioSourceCopyWith<$Res>
       String description,
       bool mute,
       double volume,
-      bool available});
+      bool available,
+      bool isMonitor});
 }
 
 /// @nodoc
@@ -213,6 +398,7 @@ class __$PulseAudioSourceCopyWithImpl<$Res>
     Object? mute = null,
     Object? volume = null,
     Object? available = null,
+    Object? isMonitor = null,
   }) {
     return _then(_PulseAudioSource(
       index: null == index
@@ -238,6 +424,10 @@ class __$PulseAudioSourceCopyWithImpl<$Res>
       available: null == available
           ? _self.available
           : available // ignore: cast_nullable_to_non_nullable
+              as bool,
+      isMonitor: null == isMonitor
+          ? _self.isMonitor
+          : isMonitor // ignore: cast_nullable_to_non_nullable
               as bool,
     ));
   }
