@@ -21,6 +21,20 @@ mixin _$PulseAudioSource {
   double get volume;
   bool get available;
 
+  /// The index of the card it belongs to, or null when it has none.
+  int? get card;
+
+  /// The number of channels it carries.
+  int get channels;
+
+  /// The sample rate it runs at, in Hz.
+  int get sampleRate;
+
+  /// Its properties, such as `device.bus` or the codec of a Bluetooth
+  /// device (`api.bluez5.codec` with PipeWire, `bluetooth.codec` with
+  /// PulseAudio).
+  Map<String, String> get properties;
+
   /// Whether the source captures what a sink plays.
   bool get isMonitor;
 
@@ -45,17 +59,35 @@ mixin _$PulseAudioSource {
             (identical(other.volume, volume) || other.volume == volume) &&
             (identical(other.available, available) ||
                 other.available == available) &&
+            (identical(other.card, card) || other.card == card) &&
+            (identical(other.channels, channels) ||
+                other.channels == channels) &&
+            (identical(other.sampleRate, sampleRate) ||
+                other.sampleRate == sampleRate) &&
+            const DeepCollectionEquality()
+                .equals(other.properties, properties) &&
             (identical(other.isMonitor, isMonitor) ||
                 other.isMonitor == isMonitor));
   }
 
   @override
-  int get hashCode => Object.hash(runtimeType, index, name, description, mute,
-      volume, available, isMonitor);
+  int get hashCode => Object.hash(
+      runtimeType,
+      index,
+      name,
+      description,
+      mute,
+      volume,
+      available,
+      card,
+      channels,
+      sampleRate,
+      const DeepCollectionEquality().hash(properties),
+      isMonitor);
 
   @override
   String toString() {
-    return 'PulseAudioSource(index: $index, name: $name, description: $description, mute: $mute, volume: $volume, available: $available, isMonitor: $isMonitor)';
+    return 'PulseAudioSource(index: $index, name: $name, description: $description, mute: $mute, volume: $volume, available: $available, card: $card, channels: $channels, sampleRate: $sampleRate, properties: $properties, isMonitor: $isMonitor)';
   }
 }
 
@@ -72,6 +104,10 @@ abstract mixin class $PulseAudioSourceCopyWith<$Res> {
       bool mute,
       double volume,
       bool available,
+      int? card,
+      int channels,
+      int sampleRate,
+      Map<String, String> properties,
       bool isMonitor});
 }
 
@@ -94,6 +130,10 @@ class _$PulseAudioSourceCopyWithImpl<$Res>
     Object? mute = null,
     Object? volume = null,
     Object? available = null,
+    Object? card = freezed,
+    Object? channels = null,
+    Object? sampleRate = null,
+    Object? properties = null,
     Object? isMonitor = null,
   }) {
     return _then(_self.copyWith(
@@ -121,6 +161,22 @@ class _$PulseAudioSourceCopyWithImpl<$Res>
           ? _self.available
           : available // ignore: cast_nullable_to_non_nullable
               as bool,
+      card: freezed == card
+          ? _self.card
+          : card // ignore: cast_nullable_to_non_nullable
+              as int?,
+      channels: null == channels
+          ? _self.channels
+          : channels // ignore: cast_nullable_to_non_nullable
+              as int,
+      sampleRate: null == sampleRate
+          ? _self.sampleRate
+          : sampleRate // ignore: cast_nullable_to_non_nullable
+              as int,
+      properties: null == properties
+          ? _self.properties
+          : properties // ignore: cast_nullable_to_non_nullable
+              as Map<String, String>,
       isMonitor: null == isMonitor
           ? _self.isMonitor
           : isMonitor // ignore: cast_nullable_to_non_nullable
@@ -222,16 +278,36 @@ extension PulseAudioSourcePatterns on PulseAudioSource {
 
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>(
-    TResult Function(int index, String name, String description, bool mute,
-            double volume, bool available, bool isMonitor)?
+    TResult Function(
+            int index,
+            String name,
+            String description,
+            bool mute,
+            double volume,
+            bool available,
+            int? card,
+            int channels,
+            int sampleRate,
+            Map<String, String> properties,
+            bool isMonitor)?
         $default, {
     required TResult orElse(),
   }) {
     final _that = this;
     switch (_that) {
       case _PulseAudioSource() when $default != null:
-        return $default(_that.index, _that.name, _that.description, _that.mute,
-            _that.volume, _that.available, _that.isMonitor);
+        return $default(
+            _that.index,
+            _that.name,
+            _that.description,
+            _that.mute,
+            _that.volume,
+            _that.available,
+            _that.card,
+            _that.channels,
+            _that.sampleRate,
+            _that.properties,
+            _that.isMonitor);
       case _:
         return orElse();
     }
@@ -252,15 +328,35 @@ extension PulseAudioSourcePatterns on PulseAudioSource {
 
   @optionalTypeArgs
   TResult when<TResult extends Object?>(
-    TResult Function(int index, String name, String description, bool mute,
-            double volume, bool available, bool isMonitor)
+    TResult Function(
+            int index,
+            String name,
+            String description,
+            bool mute,
+            double volume,
+            bool available,
+            int? card,
+            int channels,
+            int sampleRate,
+            Map<String, String> properties,
+            bool isMonitor)
         $default,
   ) {
     final _that = this;
     switch (_that) {
       case _PulseAudioSource():
-        return $default(_that.index, _that.name, _that.description, _that.mute,
-            _that.volume, _that.available, _that.isMonitor);
+        return $default(
+            _that.index,
+            _that.name,
+            _that.description,
+            _that.mute,
+            _that.volume,
+            _that.available,
+            _that.card,
+            _that.channels,
+            _that.sampleRate,
+            _that.properties,
+            _that.isMonitor);
       case _:
         throw StateError('Unexpected subclass');
     }
@@ -280,15 +376,35 @@ extension PulseAudioSourcePatterns on PulseAudioSource {
 
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>(
-    TResult? Function(int index, String name, String description, bool mute,
-            double volume, bool available, bool isMonitor)?
+    TResult? Function(
+            int index,
+            String name,
+            String description,
+            bool mute,
+            double volume,
+            bool available,
+            int? card,
+            int channels,
+            int sampleRate,
+            Map<String, String> properties,
+            bool isMonitor)?
         $default,
   ) {
     final _that = this;
     switch (_that) {
       case _PulseAudioSource() when $default != null:
-        return $default(_that.index, _that.name, _that.description, _that.mute,
-            _that.volume, _that.available, _that.isMonitor);
+        return $default(
+            _that.index,
+            _that.name,
+            _that.description,
+            _that.mute,
+            _that.volume,
+            _that.available,
+            _that.card,
+            _that.channels,
+            _that.sampleRate,
+            _that.properties,
+            _that.isMonitor);
       case _:
         return null;
     }
@@ -305,7 +421,12 @@ class _PulseAudioSource implements PulseAudioSource {
       required this.mute,
       required this.volume,
       this.available = true,
-      this.isMonitor = false});
+      this.card,
+      this.channels = 0,
+      this.sampleRate = 0,
+      final Map<String, String> properties = const <String, String>{},
+      this.isMonitor = false})
+      : _properties = properties;
 
   @override
   final int index;
@@ -320,6 +441,36 @@ class _PulseAudioSource implements PulseAudioSource {
   @override
   @JsonKey()
   final bool available;
+
+  /// The index of the card it belongs to, or null when it has none.
+  @override
+  final int? card;
+
+  /// The number of channels it carries.
+  @override
+  @JsonKey()
+  final int channels;
+
+  /// The sample rate it runs at, in Hz.
+  @override
+  @JsonKey()
+  final int sampleRate;
+
+  /// Its properties, such as `device.bus` or the codec of a Bluetooth
+  /// device (`api.bluez5.codec` with PipeWire, `bluetooth.codec` with
+  /// PulseAudio).
+  final Map<String, String> _properties;
+
+  /// Its properties, such as `device.bus` or the codec of a Bluetooth
+  /// device (`api.bluez5.codec` with PipeWire, `bluetooth.codec` with
+  /// PulseAudio).
+  @override
+  @JsonKey()
+  Map<String, String> get properties {
+    if (_properties is EqualUnmodifiableMapView) return _properties;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableMapView(_properties);
+  }
 
   /// Whether the source captures what a sink plays.
   @override
@@ -347,17 +498,35 @@ class _PulseAudioSource implements PulseAudioSource {
             (identical(other.volume, volume) || other.volume == volume) &&
             (identical(other.available, available) ||
                 other.available == available) &&
+            (identical(other.card, card) || other.card == card) &&
+            (identical(other.channels, channels) ||
+                other.channels == channels) &&
+            (identical(other.sampleRate, sampleRate) ||
+                other.sampleRate == sampleRate) &&
+            const DeepCollectionEquality()
+                .equals(other._properties, _properties) &&
             (identical(other.isMonitor, isMonitor) ||
                 other.isMonitor == isMonitor));
   }
 
   @override
-  int get hashCode => Object.hash(runtimeType, index, name, description, mute,
-      volume, available, isMonitor);
+  int get hashCode => Object.hash(
+      runtimeType,
+      index,
+      name,
+      description,
+      mute,
+      volume,
+      available,
+      card,
+      channels,
+      sampleRate,
+      const DeepCollectionEquality().hash(_properties),
+      isMonitor);
 
   @override
   String toString() {
-    return 'PulseAudioSource(index: $index, name: $name, description: $description, mute: $mute, volume: $volume, available: $available, isMonitor: $isMonitor)';
+    return 'PulseAudioSource(index: $index, name: $name, description: $description, mute: $mute, volume: $volume, available: $available, card: $card, channels: $channels, sampleRate: $sampleRate, properties: $properties, isMonitor: $isMonitor)';
   }
 }
 
@@ -376,6 +545,10 @@ abstract mixin class _$PulseAudioSourceCopyWith<$Res>
       bool mute,
       double volume,
       bool available,
+      int? card,
+      int channels,
+      int sampleRate,
+      Map<String, String> properties,
       bool isMonitor});
 }
 
@@ -398,6 +571,10 @@ class __$PulseAudioSourceCopyWithImpl<$Res>
     Object? mute = null,
     Object? volume = null,
     Object? available = null,
+    Object? card = freezed,
+    Object? channels = null,
+    Object? sampleRate = null,
+    Object? properties = null,
     Object? isMonitor = null,
   }) {
     return _then(_PulseAudioSource(
@@ -425,6 +602,22 @@ class __$PulseAudioSourceCopyWithImpl<$Res>
           ? _self.available
           : available // ignore: cast_nullable_to_non_nullable
               as bool,
+      card: freezed == card
+          ? _self.card
+          : card // ignore: cast_nullable_to_non_nullable
+              as int?,
+      channels: null == channels
+          ? _self.channels
+          : channels // ignore: cast_nullable_to_non_nullable
+              as int,
+      sampleRate: null == sampleRate
+          ? _self.sampleRate
+          : sampleRate // ignore: cast_nullable_to_non_nullable
+              as int,
+      properties: null == properties
+          ? _self._properties
+          : properties // ignore: cast_nullable_to_non_nullable
+              as Map<String, String>,
       isMonitor: null == isMonitor
           ? _self.isMonitor
           : isMonitor // ignore: cast_nullable_to_non_nullable

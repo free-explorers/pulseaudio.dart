@@ -61,6 +61,9 @@ extension IsolateResponsePatterns on IsolateResponse {
         onSourceOutputChanged,
     TResult Function(OnSourceOutputRemovedResponse value)?
         onSourceOutputRemoved,
+    TResult Function(OnCardChangedResponse value)? onCardChanged,
+    TResult Function(OnCardRemovedResponse value)? onCardRemoved,
+    TResult Function(OnCardListResponse value)? onCardList,
     TResult Function(OnSinkListResponse value)? onSinkList,
     TResult Function(OnSourceListResponse value)? onSourceList,
     TResult Function(OnSourceOutputListResponse value)? onSourceOutputList,
@@ -70,6 +73,7 @@ extension IsolateResponsePatterns on IsolateResponse {
     TResult Function(SetSinkMuteResponse value)? setSinkMute,
     TResult Function(SetSourceMuteResponse value)? setSourceMute,
     TResult Function(SetDefaultSinkResponse value)? setDefaultSink,
+    TResult Function(SetCardProfileResponse value)? setCardProfile,
     TResult Function(SetDefaultSourceResponse value)? setDefaultSource,
     required TResult orElse(),
   }) {
@@ -91,6 +95,12 @@ extension IsolateResponsePatterns on IsolateResponse {
         return onSourceOutputChanged(_that);
       case OnSourceOutputRemovedResponse() when onSourceOutputRemoved != null:
         return onSourceOutputRemoved(_that);
+      case OnCardChangedResponse() when onCardChanged != null:
+        return onCardChanged(_that);
+      case OnCardRemovedResponse() when onCardRemoved != null:
+        return onCardRemoved(_that);
+      case OnCardListResponse() when onCardList != null:
+        return onCardList(_that);
       case OnSinkListResponse() when onSinkList != null:
         return onSinkList(_that);
       case OnSourceListResponse() when onSourceList != null:
@@ -109,6 +119,8 @@ extension IsolateResponsePatterns on IsolateResponse {
         return setSourceMute(_that);
       case SetDefaultSinkResponse() when setDefaultSink != null:
         return setDefaultSink(_that);
+      case SetCardProfileResponse() when setCardProfile != null:
+        return setCardProfile(_that);
       case SetDefaultSourceResponse() when setDefaultSource != null:
         return setDefaultSource(_that);
       case _:
@@ -142,6 +154,9 @@ extension IsolateResponsePatterns on IsolateResponse {
         onSourceOutputChanged,
     required TResult Function(OnSourceOutputRemovedResponse value)
         onSourceOutputRemoved,
+    required TResult Function(OnCardChangedResponse value) onCardChanged,
+    required TResult Function(OnCardRemovedResponse value) onCardRemoved,
+    required TResult Function(OnCardListResponse value) onCardList,
     required TResult Function(OnSinkListResponse value) onSinkList,
     required TResult Function(OnSourceListResponse value) onSourceList,
     required TResult Function(OnSourceOutputListResponse value)
@@ -152,6 +167,7 @@ extension IsolateResponsePatterns on IsolateResponse {
     required TResult Function(SetSinkMuteResponse value) setSinkMute,
     required TResult Function(SetSourceMuteResponse value) setSourceMute,
     required TResult Function(SetDefaultSinkResponse value) setDefaultSink,
+    required TResult Function(SetCardProfileResponse value) setCardProfile,
     required TResult Function(SetDefaultSourceResponse value) setDefaultSource,
   }) {
     final _that = this;
@@ -172,6 +188,12 @@ extension IsolateResponsePatterns on IsolateResponse {
         return onSourceOutputChanged(_that);
       case OnSourceOutputRemovedResponse():
         return onSourceOutputRemoved(_that);
+      case OnCardChangedResponse():
+        return onCardChanged(_that);
+      case OnCardRemovedResponse():
+        return onCardRemoved(_that);
+      case OnCardListResponse():
+        return onCardList(_that);
       case OnSinkListResponse():
         return onSinkList(_that);
       case OnSourceListResponse():
@@ -190,6 +212,8 @@ extension IsolateResponsePatterns on IsolateResponse {
         return setSourceMute(_that);
       case SetDefaultSinkResponse():
         return setDefaultSink(_that);
+      case SetCardProfileResponse():
+        return setCardProfile(_that);
       case SetDefaultSourceResponse():
         return setDefaultSource(_that);
     }
@@ -219,6 +243,9 @@ extension IsolateResponsePatterns on IsolateResponse {
         onSourceOutputChanged,
     TResult? Function(OnSourceOutputRemovedResponse value)?
         onSourceOutputRemoved,
+    TResult? Function(OnCardChangedResponse value)? onCardChanged,
+    TResult? Function(OnCardRemovedResponse value)? onCardRemoved,
+    TResult? Function(OnCardListResponse value)? onCardList,
     TResult? Function(OnSinkListResponse value)? onSinkList,
     TResult? Function(OnSourceListResponse value)? onSourceList,
     TResult? Function(OnSourceOutputListResponse value)? onSourceOutputList,
@@ -228,6 +255,7 @@ extension IsolateResponsePatterns on IsolateResponse {
     TResult? Function(SetSinkMuteResponse value)? setSinkMute,
     TResult? Function(SetSourceMuteResponse value)? setSourceMute,
     TResult? Function(SetDefaultSinkResponse value)? setDefaultSink,
+    TResult? Function(SetCardProfileResponse value)? setCardProfile,
     TResult? Function(SetDefaultSourceResponse value)? setDefaultSource,
   }) {
     final _that = this;
@@ -248,6 +276,12 @@ extension IsolateResponsePatterns on IsolateResponse {
         return onSourceOutputChanged(_that);
       case OnSourceOutputRemovedResponse() when onSourceOutputRemoved != null:
         return onSourceOutputRemoved(_that);
+      case OnCardChangedResponse() when onCardChanged != null:
+        return onCardChanged(_that);
+      case OnCardRemovedResponse() when onCardRemoved != null:
+        return onCardRemoved(_that);
+      case OnCardListResponse() when onCardList != null:
+        return onCardList(_that);
       case OnSinkListResponse() when onSinkList != null:
         return onSinkList(_that);
       case OnSourceListResponse() when onSourceList != null:
@@ -266,6 +300,8 @@ extension IsolateResponsePatterns on IsolateResponse {
         return setSourceMute(_that);
       case SetDefaultSinkResponse() when setDefaultSink != null:
         return setDefaultSink(_that);
+      case SetCardProfileResponse() when setCardProfile != null:
+        return setCardProfile(_that);
       case SetDefaultSourceResponse() when setDefaultSource != null:
         return setDefaultSource(_that);
       case _:
@@ -296,6 +332,9 @@ extension IsolateResponsePatterns on IsolateResponse {
     TResult Function(PulseAudioSourceOutput sourceOutput)?
         onSourceOutputChanged,
     TResult Function(int index)? onSourceOutputRemoved,
+    TResult Function(PulseAudioCard card)? onCardChanged,
+    TResult Function(int index)? onCardRemoved,
+    TResult Function(int requestId, List<PulseAudioCard> list)? onCardList,
     TResult Function(int requestId, List<PulseAudioSink> list)? onSinkList,
     TResult Function(int requestId, List<PulseAudioSource> list)? onSourceList,
     TResult Function(int requestId, List<PulseAudioSourceOutput> list)?
@@ -306,6 +345,7 @@ extension IsolateResponsePatterns on IsolateResponse {
     TResult Function(int requestId)? setSinkMute,
     TResult Function(int requestId)? setSourceMute,
     TResult Function(int requestId)? setDefaultSink,
+    TResult Function(int requestId)? setCardProfile,
     TResult Function(int requestId)? setDefaultSource,
     required TResult orElse(),
   }) {
@@ -327,6 +367,12 @@ extension IsolateResponsePatterns on IsolateResponse {
         return onSourceOutputChanged(_that.sourceOutput);
       case OnSourceOutputRemovedResponse() when onSourceOutputRemoved != null:
         return onSourceOutputRemoved(_that.index);
+      case OnCardChangedResponse() when onCardChanged != null:
+        return onCardChanged(_that.card);
+      case OnCardRemovedResponse() when onCardRemoved != null:
+        return onCardRemoved(_that.index);
+      case OnCardListResponse() when onCardList != null:
+        return onCardList(_that.requestId, _that.list);
       case OnSinkListResponse() when onSinkList != null:
         return onSinkList(_that.requestId, _that.list);
       case OnSourceListResponse() when onSourceList != null:
@@ -345,6 +391,8 @@ extension IsolateResponsePatterns on IsolateResponse {
         return setSourceMute(_that.requestId);
       case SetDefaultSinkResponse() when setDefaultSink != null:
         return setDefaultSink(_that.requestId);
+      case SetCardProfileResponse() when setCardProfile != null:
+        return setCardProfile(_that.requestId);
       case SetDefaultSourceResponse() when setDefaultSource != null:
         return setDefaultSource(_that.requestId);
       case _:
@@ -377,6 +425,10 @@ extension IsolateResponsePatterns on IsolateResponse {
     required TResult Function(PulseAudioSourceOutput sourceOutput)
         onSourceOutputChanged,
     required TResult Function(int index) onSourceOutputRemoved,
+    required TResult Function(PulseAudioCard card) onCardChanged,
+    required TResult Function(int index) onCardRemoved,
+    required TResult Function(int requestId, List<PulseAudioCard> list)
+        onCardList,
     required TResult Function(int requestId, List<PulseAudioSink> list)
         onSinkList,
     required TResult Function(int requestId, List<PulseAudioSource> list)
@@ -390,6 +442,7 @@ extension IsolateResponsePatterns on IsolateResponse {
     required TResult Function(int requestId) setSinkMute,
     required TResult Function(int requestId) setSourceMute,
     required TResult Function(int requestId) setDefaultSink,
+    required TResult Function(int requestId) setCardProfile,
     required TResult Function(int requestId) setDefaultSource,
   }) {
     final _that = this;
@@ -410,6 +463,12 @@ extension IsolateResponsePatterns on IsolateResponse {
         return onSourceOutputChanged(_that.sourceOutput);
       case OnSourceOutputRemovedResponse():
         return onSourceOutputRemoved(_that.index);
+      case OnCardChangedResponse():
+        return onCardChanged(_that.card);
+      case OnCardRemovedResponse():
+        return onCardRemoved(_that.index);
+      case OnCardListResponse():
+        return onCardList(_that.requestId, _that.list);
       case OnSinkListResponse():
         return onSinkList(_that.requestId, _that.list);
       case OnSourceListResponse():
@@ -428,6 +487,8 @@ extension IsolateResponsePatterns on IsolateResponse {
         return setSourceMute(_that.requestId);
       case SetDefaultSinkResponse():
         return setDefaultSink(_that.requestId);
+      case SetCardProfileResponse():
+        return setCardProfile(_that.requestId);
       case SetDefaultSourceResponse():
         return setDefaultSource(_that.requestId);
     }
@@ -456,6 +517,9 @@ extension IsolateResponsePatterns on IsolateResponse {
     TResult? Function(PulseAudioSourceOutput sourceOutput)?
         onSourceOutputChanged,
     TResult? Function(int index)? onSourceOutputRemoved,
+    TResult? Function(PulseAudioCard card)? onCardChanged,
+    TResult? Function(int index)? onCardRemoved,
+    TResult? Function(int requestId, List<PulseAudioCard> list)? onCardList,
     TResult? Function(int requestId, List<PulseAudioSink> list)? onSinkList,
     TResult? Function(int requestId, List<PulseAudioSource> list)? onSourceList,
     TResult? Function(int requestId, List<PulseAudioSourceOutput> list)?
@@ -466,6 +530,7 @@ extension IsolateResponsePatterns on IsolateResponse {
     TResult? Function(int requestId)? setSinkMute,
     TResult? Function(int requestId)? setSourceMute,
     TResult? Function(int requestId)? setDefaultSink,
+    TResult? Function(int requestId)? setCardProfile,
     TResult? Function(int requestId)? setDefaultSource,
   }) {
     final _that = this;
@@ -486,6 +551,12 @@ extension IsolateResponsePatterns on IsolateResponse {
         return onSourceOutputChanged(_that.sourceOutput);
       case OnSourceOutputRemovedResponse() when onSourceOutputRemoved != null:
         return onSourceOutputRemoved(_that.index);
+      case OnCardChangedResponse() when onCardChanged != null:
+        return onCardChanged(_that.card);
+      case OnCardRemovedResponse() when onCardRemoved != null:
+        return onCardRemoved(_that.index);
+      case OnCardListResponse() when onCardList != null:
+        return onCardList(_that.requestId, _that.list);
       case OnSinkListResponse() when onSinkList != null:
         return onSinkList(_that.requestId, _that.list);
       case OnSourceListResponse() when onSourceList != null:
@@ -504,6 +575,8 @@ extension IsolateResponsePatterns on IsolateResponse {
         return setSourceMute(_that.requestId);
       case SetDefaultSinkResponse() when setDefaultSink != null:
         return setDefaultSink(_that.requestId);
+      case SetCardProfileResponse() when setCardProfile != null:
+        return setCardProfile(_that.requestId);
       case SetDefaultSourceResponse() when setDefaultSource != null:
         return setDefaultSource(_that.requestId);
       case _:
@@ -1036,6 +1109,228 @@ class _$OnSourceOutputRemovedResponseCopyWithImpl<$Res>
           ? _self.index
           : index // ignore: cast_nullable_to_non_nullable
               as int,
+    ));
+  }
+}
+
+/// @nodoc
+
+class OnCardChangedResponse implements IsolateResponse {
+  const OnCardChangedResponse({required this.card});
+
+  final PulseAudioCard card;
+
+  /// Create a copy of IsolateResponse
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @pragma('vm:prefer-inline')
+  $OnCardChangedResponseCopyWith<OnCardChangedResponse> get copyWith =>
+      _$OnCardChangedResponseCopyWithImpl<OnCardChangedResponse>(
+          this, _$identity);
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is OnCardChangedResponse &&
+            (identical(other.card, card) || other.card == card));
+  }
+
+  @override
+  int get hashCode => Object.hash(runtimeType, card);
+
+  @override
+  String toString() {
+    return 'IsolateResponse.onCardChanged(card: $card)';
+  }
+}
+
+/// @nodoc
+abstract mixin class $OnCardChangedResponseCopyWith<$Res>
+    implements $IsolateResponseCopyWith<$Res> {
+  factory $OnCardChangedResponseCopyWith(OnCardChangedResponse value,
+          $Res Function(OnCardChangedResponse) _then) =
+      _$OnCardChangedResponseCopyWithImpl;
+  @useResult
+  $Res call({PulseAudioCard card});
+
+  $PulseAudioCardCopyWith<$Res> get card;
+}
+
+/// @nodoc
+class _$OnCardChangedResponseCopyWithImpl<$Res>
+    implements $OnCardChangedResponseCopyWith<$Res> {
+  _$OnCardChangedResponseCopyWithImpl(this._self, this._then);
+
+  final OnCardChangedResponse _self;
+  final $Res Function(OnCardChangedResponse) _then;
+
+  /// Create a copy of IsolateResponse
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  $Res call({
+    Object? card = null,
+  }) {
+    return _then(OnCardChangedResponse(
+      card: null == card
+          ? _self.card
+          : card // ignore: cast_nullable_to_non_nullable
+              as PulseAudioCard,
+    ));
+  }
+
+  /// Create a copy of IsolateResponse
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @pragma('vm:prefer-inline')
+  $PulseAudioCardCopyWith<$Res> get card {
+    return $PulseAudioCardCopyWith<$Res>(_self.card, (value) {
+      return _then(_self.copyWith(card: value));
+    });
+  }
+}
+
+/// @nodoc
+
+class OnCardRemovedResponse implements IsolateResponse {
+  const OnCardRemovedResponse({required this.index});
+
+  final int index;
+
+  /// Create a copy of IsolateResponse
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @pragma('vm:prefer-inline')
+  $OnCardRemovedResponseCopyWith<OnCardRemovedResponse> get copyWith =>
+      _$OnCardRemovedResponseCopyWithImpl<OnCardRemovedResponse>(
+          this, _$identity);
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is OnCardRemovedResponse &&
+            (identical(other.index, index) || other.index == index));
+  }
+
+  @override
+  int get hashCode => Object.hash(runtimeType, index);
+
+  @override
+  String toString() {
+    return 'IsolateResponse.onCardRemoved(index: $index)';
+  }
+}
+
+/// @nodoc
+abstract mixin class $OnCardRemovedResponseCopyWith<$Res>
+    implements $IsolateResponseCopyWith<$Res> {
+  factory $OnCardRemovedResponseCopyWith(OnCardRemovedResponse value,
+          $Res Function(OnCardRemovedResponse) _then) =
+      _$OnCardRemovedResponseCopyWithImpl;
+  @useResult
+  $Res call({int index});
+}
+
+/// @nodoc
+class _$OnCardRemovedResponseCopyWithImpl<$Res>
+    implements $OnCardRemovedResponseCopyWith<$Res> {
+  _$OnCardRemovedResponseCopyWithImpl(this._self, this._then);
+
+  final OnCardRemovedResponse _self;
+  final $Res Function(OnCardRemovedResponse) _then;
+
+  /// Create a copy of IsolateResponse
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  $Res call({
+    Object? index = null,
+  }) {
+    return _then(OnCardRemovedResponse(
+      index: null == index
+          ? _self.index
+          : index // ignore: cast_nullable_to_non_nullable
+              as int,
+    ));
+  }
+}
+
+/// @nodoc
+
+class OnCardListResponse implements IsolateResponse {
+  const OnCardListResponse(
+      {required this.requestId, required final List<PulseAudioCard> list})
+      : _list = list;
+
+  final int requestId;
+  final List<PulseAudioCard> _list;
+  List<PulseAudioCard> get list {
+    if (_list is EqualUnmodifiableListView) return _list;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_list);
+  }
+
+  /// Create a copy of IsolateResponse
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @pragma('vm:prefer-inline')
+  $OnCardListResponseCopyWith<OnCardListResponse> get copyWith =>
+      _$OnCardListResponseCopyWithImpl<OnCardListResponse>(this, _$identity);
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is OnCardListResponse &&
+            (identical(other.requestId, requestId) ||
+                other.requestId == requestId) &&
+            const DeepCollectionEquality().equals(other._list, _list));
+  }
+
+  @override
+  int get hashCode => Object.hash(
+      runtimeType, requestId, const DeepCollectionEquality().hash(_list));
+
+  @override
+  String toString() {
+    return 'IsolateResponse.onCardList(requestId: $requestId, list: $list)';
+  }
+}
+
+/// @nodoc
+abstract mixin class $OnCardListResponseCopyWith<$Res>
+    implements $IsolateResponseCopyWith<$Res> {
+  factory $OnCardListResponseCopyWith(
+          OnCardListResponse value, $Res Function(OnCardListResponse) _then) =
+      _$OnCardListResponseCopyWithImpl;
+  @useResult
+  $Res call({int requestId, List<PulseAudioCard> list});
+}
+
+/// @nodoc
+class _$OnCardListResponseCopyWithImpl<$Res>
+    implements $OnCardListResponseCopyWith<$Res> {
+  _$OnCardListResponseCopyWithImpl(this._self, this._then);
+
+  final OnCardListResponse _self;
+  final $Res Function(OnCardListResponse) _then;
+
+  /// Create a copy of IsolateResponse
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  $Res call({
+    Object? requestId = null,
+    Object? list = null,
+  }) {
+    return _then(OnCardListResponse(
+      requestId: null == requestId
+          ? _self.requestId
+          : requestId // ignore: cast_nullable_to_non_nullable
+              as int,
+      list: null == list
+          ? _self._list
+          : list // ignore: cast_nullable_to_non_nullable
+              as List<PulseAudioCard>,
     ));
   }
 }
@@ -1690,6 +1985,72 @@ class _$SetDefaultSinkResponseCopyWithImpl<$Res>
     Object? requestId = null,
   }) {
     return _then(SetDefaultSinkResponse(
+      requestId: null == requestId
+          ? _self.requestId
+          : requestId // ignore: cast_nullable_to_non_nullable
+              as int,
+    ));
+  }
+}
+
+/// @nodoc
+
+class SetCardProfileResponse implements IsolateResponse {
+  const SetCardProfileResponse({required this.requestId});
+
+  final int requestId;
+
+  /// Create a copy of IsolateResponse
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @pragma('vm:prefer-inline')
+  $SetCardProfileResponseCopyWith<SetCardProfileResponse> get copyWith =>
+      _$SetCardProfileResponseCopyWithImpl<SetCardProfileResponse>(
+          this, _$identity);
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is SetCardProfileResponse &&
+            (identical(other.requestId, requestId) ||
+                other.requestId == requestId));
+  }
+
+  @override
+  int get hashCode => Object.hash(runtimeType, requestId);
+
+  @override
+  String toString() {
+    return 'IsolateResponse.setCardProfile(requestId: $requestId)';
+  }
+}
+
+/// @nodoc
+abstract mixin class $SetCardProfileResponseCopyWith<$Res>
+    implements $IsolateResponseCopyWith<$Res> {
+  factory $SetCardProfileResponseCopyWith(SetCardProfileResponse value,
+          $Res Function(SetCardProfileResponse) _then) =
+      _$SetCardProfileResponseCopyWithImpl;
+  @useResult
+  $Res call({int requestId});
+}
+
+/// @nodoc
+class _$SetCardProfileResponseCopyWithImpl<$Res>
+    implements $SetCardProfileResponseCopyWith<$Res> {
+  _$SetCardProfileResponseCopyWithImpl(this._self, this._then);
+
+  final SetCardProfileResponse _self;
+  final $Res Function(SetCardProfileResponse) _then;
+
+  /// Create a copy of IsolateResponse
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  $Res call({
+    Object? requestId = null,
+  }) {
+    return _then(SetCardProfileResponse(
       requestId: null == requestId
           ? _self.requestId
           : requestId // ignore: cast_nullable_to_non_nullable

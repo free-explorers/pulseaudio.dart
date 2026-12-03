@@ -1,6 +1,5 @@
-// dart format width=80
-// coverage:ignore-file
 // GENERATED CODE - DO NOT MODIFY BY HAND
+// coverage:ignore-file
 // ignore_for_file: type=lint
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
@@ -22,6 +21,20 @@ mixin _$PulseAudioSink {
   double get volume;
   bool get available;
 
+  /// The index of the card it belongs to, or null when it has none.
+  int? get card;
+
+  /// The number of channels it carries.
+  int get channels;
+
+  /// The sample rate it runs at, in Hz.
+  int get sampleRate;
+
+  /// Its properties, such as `device.bus` or the codec of a Bluetooth
+  /// device (`api.bluez5.codec` with PipeWire, `bluetooth.codec` with
+  /// PulseAudio).
+  Map<String, String> get properties;
+
   /// Create a copy of PulseAudioSink
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
@@ -42,16 +55,33 @@ mixin _$PulseAudioSink {
             (identical(other.mute, mute) || other.mute == mute) &&
             (identical(other.volume, volume) || other.volume == volume) &&
             (identical(other.available, available) ||
-                other.available == available));
+                other.available == available) &&
+            (identical(other.card, card) || other.card == card) &&
+            (identical(other.channels, channels) ||
+                other.channels == channels) &&
+            (identical(other.sampleRate, sampleRate) ||
+                other.sampleRate == sampleRate) &&
+            const DeepCollectionEquality()
+                .equals(other.properties, properties));
   }
 
   @override
   int get hashCode => Object.hash(
-      runtimeType, index, name, description, mute, volume, available);
+      runtimeType,
+      index,
+      name,
+      description,
+      mute,
+      volume,
+      available,
+      card,
+      channels,
+      sampleRate,
+      const DeepCollectionEquality().hash(properties));
 
   @override
   String toString() {
-    return 'PulseAudioSink(index: $index, name: $name, description: $description, mute: $mute, volume: $volume, available: $available)';
+    return 'PulseAudioSink(index: $index, name: $name, description: $description, mute: $mute, volume: $volume, available: $available, card: $card, channels: $channels, sampleRate: $sampleRate, properties: $properties)';
   }
 }
 
@@ -67,7 +97,11 @@ abstract mixin class $PulseAudioSinkCopyWith<$Res> {
       String description,
       bool mute,
       double volume,
-      bool available});
+      bool available,
+      int? card,
+      int channels,
+      int sampleRate,
+      Map<String, String> properties});
 }
 
 /// @nodoc
@@ -89,6 +123,10 @@ class _$PulseAudioSinkCopyWithImpl<$Res>
     Object? mute = null,
     Object? volume = null,
     Object? available = null,
+    Object? card = freezed,
+    Object? channels = null,
+    Object? sampleRate = null,
+    Object? properties = null,
   }) {
     return _then(_self.copyWith(
       index: null == index
@@ -115,7 +153,243 @@ class _$PulseAudioSinkCopyWithImpl<$Res>
           ? _self.available
           : available // ignore: cast_nullable_to_non_nullable
               as bool,
+      card: freezed == card
+          ? _self.card
+          : card // ignore: cast_nullable_to_non_nullable
+              as int?,
+      channels: null == channels
+          ? _self.channels
+          : channels // ignore: cast_nullable_to_non_nullable
+              as int,
+      sampleRate: null == sampleRate
+          ? _self.sampleRate
+          : sampleRate // ignore: cast_nullable_to_non_nullable
+              as int,
+      properties: null == properties
+          ? _self.properties
+          : properties // ignore: cast_nullable_to_non_nullable
+              as Map<String, String>,
     ));
+  }
+}
+
+/// Adds pattern-matching-related methods to [PulseAudioSink].
+extension PulseAudioSinkPatterns on PulseAudioSink {
+  /// A variant of `map` that fallback to returning `orElse`.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case _:
+  ///     return orElse();
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>(
+    TResult Function(_PulseAudioSink value)? $default, {
+    required TResult orElse(),
+  }) {
+    final _that = this;
+    switch (_that) {
+      case _PulseAudioSink() when $default != null:
+        return $default(_that);
+      case _:
+        return orElse();
+    }
+  }
+
+  /// A `switch`-like method, using callbacks.
+  ///
+  /// Callbacks receives the raw object, upcasted.
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case final Subclass2 value:
+  ///     return ...;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>(
+    TResult Function(_PulseAudioSink value) $default,
+  ) {
+    final _that = this;
+    switch (_that) {
+      case _PulseAudioSink():
+        return $default(_that);
+      case _:
+        throw StateError('Unexpected subclass');
+    }
+  }
+
+  /// A variant of `map` that fallback to returning `null`.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case _:
+  ///     return null;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>(
+    TResult? Function(_PulseAudioSink value)? $default,
+  ) {
+    final _that = this;
+    switch (_that) {
+      case _PulseAudioSink() when $default != null:
+        return $default(_that);
+      case _:
+        return null;
+    }
+  }
+
+  /// A variant of `when` that fallback to an `orElse` callback.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case _:
+  ///     return orElse();
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>(
+    TResult Function(
+            int index,
+            String name,
+            String description,
+            bool mute,
+            double volume,
+            bool available,
+            int? card,
+            int channels,
+            int sampleRate,
+            Map<String, String> properties)?
+        $default, {
+    required TResult orElse(),
+  }) {
+    final _that = this;
+    switch (_that) {
+      case _PulseAudioSink() when $default != null:
+        return $default(
+            _that.index,
+            _that.name,
+            _that.description,
+            _that.mute,
+            _that.volume,
+            _that.available,
+            _that.card,
+            _that.channels,
+            _that.sampleRate,
+            _that.properties);
+      case _:
+        return orElse();
+    }
+  }
+
+  /// A `switch`-like method, using callbacks.
+  ///
+  /// As opposed to `map`, this offers destructuring.
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case Subclass2(:final field2):
+  ///     return ...;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>(
+    TResult Function(
+            int index,
+            String name,
+            String description,
+            bool mute,
+            double volume,
+            bool available,
+            int? card,
+            int channels,
+            int sampleRate,
+            Map<String, String> properties)
+        $default,
+  ) {
+    final _that = this;
+    switch (_that) {
+      case _PulseAudioSink():
+        return $default(
+            _that.index,
+            _that.name,
+            _that.description,
+            _that.mute,
+            _that.volume,
+            _that.available,
+            _that.card,
+            _that.channels,
+            _that.sampleRate,
+            _that.properties);
+      case _:
+        throw StateError('Unexpected subclass');
+    }
+  }
+
+  /// A variant of `when` that fallback to returning `null`
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case _:
+  ///     return null;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>(
+    TResult? Function(
+            int index,
+            String name,
+            String description,
+            bool mute,
+            double volume,
+            bool available,
+            int? card,
+            int channels,
+            int sampleRate,
+            Map<String, String> properties)?
+        $default,
+  ) {
+    final _that = this;
+    switch (_that) {
+      case _PulseAudioSink() when $default != null:
+        return $default(
+            _that.index,
+            _that.name,
+            _that.description,
+            _that.mute,
+            _that.volume,
+            _that.available,
+            _that.card,
+            _that.channels,
+            _that.sampleRate,
+            _that.properties);
+      case _:
+        return null;
+    }
   }
 }
 
@@ -128,7 +402,12 @@ class _PulseAudioSink implements PulseAudioSink {
       required this.description,
       required this.mute,
       required this.volume,
-      this.available = true});
+      this.available = true,
+      this.card,
+      this.channels = 0,
+      this.sampleRate = 0,
+      final Map<String, String> properties = const <String, String>{}})
+      : _properties = properties;
 
   @override
   final int index;
@@ -143,6 +422,36 @@ class _PulseAudioSink implements PulseAudioSink {
   @override
   @JsonKey()
   final bool available;
+
+  /// The index of the card it belongs to, or null when it has none.
+  @override
+  final int? card;
+
+  /// The number of channels it carries.
+  @override
+  @JsonKey()
+  final int channels;
+
+  /// The sample rate it runs at, in Hz.
+  @override
+  @JsonKey()
+  final int sampleRate;
+
+  /// Its properties, such as `device.bus` or the codec of a Bluetooth
+  /// device (`api.bluez5.codec` with PipeWire, `bluetooth.codec` with
+  /// PulseAudio).
+  final Map<String, String> _properties;
+
+  /// Its properties, such as `device.bus` or the codec of a Bluetooth
+  /// device (`api.bluez5.codec` with PipeWire, `bluetooth.codec` with
+  /// PulseAudio).
+  @override
+  @JsonKey()
+  Map<String, String> get properties {
+    if (_properties is EqualUnmodifiableMapView) return _properties;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableMapView(_properties);
+  }
 
   /// Create a copy of PulseAudioSink
   /// with the given fields replaced by the non-null parameter values.
@@ -164,16 +473,33 @@ class _PulseAudioSink implements PulseAudioSink {
             (identical(other.mute, mute) || other.mute == mute) &&
             (identical(other.volume, volume) || other.volume == volume) &&
             (identical(other.available, available) ||
-                other.available == available));
+                other.available == available) &&
+            (identical(other.card, card) || other.card == card) &&
+            (identical(other.channels, channels) ||
+                other.channels == channels) &&
+            (identical(other.sampleRate, sampleRate) ||
+                other.sampleRate == sampleRate) &&
+            const DeepCollectionEquality()
+                .equals(other._properties, _properties));
   }
 
   @override
   int get hashCode => Object.hash(
-      runtimeType, index, name, description, mute, volume, available);
+      runtimeType,
+      index,
+      name,
+      description,
+      mute,
+      volume,
+      available,
+      card,
+      channels,
+      sampleRate,
+      const DeepCollectionEquality().hash(_properties));
 
   @override
   String toString() {
-    return 'PulseAudioSink(index: $index, name: $name, description: $description, mute: $mute, volume: $volume, available: $available)';
+    return 'PulseAudioSink(index: $index, name: $name, description: $description, mute: $mute, volume: $volume, available: $available, card: $card, channels: $channels, sampleRate: $sampleRate, properties: $properties)';
   }
 }
 
@@ -191,7 +517,11 @@ abstract mixin class _$PulseAudioSinkCopyWith<$Res>
       String description,
       bool mute,
       double volume,
-      bool available});
+      bool available,
+      int? card,
+      int channels,
+      int sampleRate,
+      Map<String, String> properties});
 }
 
 /// @nodoc
@@ -213,6 +543,10 @@ class __$PulseAudioSinkCopyWithImpl<$Res>
     Object? mute = null,
     Object? volume = null,
     Object? available = null,
+    Object? card = freezed,
+    Object? channels = null,
+    Object? sampleRate = null,
+    Object? properties = null,
   }) {
     return _then(_PulseAudioSink(
       index: null == index
@@ -239,6 +573,22 @@ class __$PulseAudioSinkCopyWithImpl<$Res>
           ? _self.available
           : available // ignore: cast_nullable_to_non_nullable
               as bool,
+      card: freezed == card
+          ? _self.card
+          : card // ignore: cast_nullable_to_non_nullable
+              as int?,
+      channels: null == channels
+          ? _self.channels
+          : channels // ignore: cast_nullable_to_non_nullable
+              as int,
+      sampleRate: null == sampleRate
+          ? _self.sampleRate
+          : sampleRate // ignore: cast_nullable_to_non_nullable
+              as int,
+      properties: null == properties
+          ? _self._properties
+          : properties // ignore: cast_nullable_to_non_nullable
+              as Map<String, String>,
     ));
   }
 }

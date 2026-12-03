@@ -34,6 +34,12 @@ sealed class IsolateRequest with _$IsolateRequest {
   const factory IsolateRequest.setDefaultSource(
       {required int requestId,
       required String sourceName}) = SetDefaultSourceRequest;
+  const factory IsolateRequest.getCardList({required int requestId}) =
+      GetCardListRequest;
+  const factory IsolateRequest.setCardProfile(
+      {required int requestId,
+      required String cardName,
+      required String profileName}) = SetCardProfileRequest;
   const factory IsolateRequest.dispose({required int requestId}) =
       DisposeRequest;
 }

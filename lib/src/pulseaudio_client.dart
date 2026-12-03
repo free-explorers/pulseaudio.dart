@@ -20,6 +20,7 @@ import 'dart:ffi';
 import 'dart:isolate';
 
 import 'package:pulseaudio/src/generated_bindings.dart';
+import 'package:pulseaudio/src/model/card.dart';
 import 'package:pulseaudio/src/model/isolate_request.dart';
 import 'package:pulseaudio/src/model/isolate_response.dart';
 import 'package:pulseaudio/src/model/server_info.dart';
@@ -53,6 +54,18 @@ class PulseAudioClient {
       )
       .cast<OnServerInfoChangedResponse>()
       .map((message) => message.serverInfo);
+
+  /// Stream of [PulseAudioCard], when one is added or changed
+  Stream<PulseAudioCard> get onCardChanged => _broadcastStream
+      .where((message) => message is OnCardChangedResponse)
+      .cast<OnCardChangedResponse>()
+      .map((message) => message.card);
+
+  /// When a card is removed
+  Stream<int> get onCardRemoved => _broadcastStream
+      .where((message) => message is OnCardRemovedResponse)
+      .cast<OnCardRemovedResponse>()
+      .map((message) => message.index);
 
   /// Stream of [PulseAudioSink]
   Stream<PulseAudioSink> get onSinkChanged => _broadcastStream
@@ -224,6 +237,31 @@ class PulseAudioClient {
         message is OnSourceOutputListResponse &&
         message.requestId == requestId) as OnSourceOutputListResponse;
     return response.list;
+  }
+
+  /// Get Lists of [PulseAudioCard]
+  Future<List<PulseAudioCard>> getCardList() async {
+    if (!_initializedCompleter.isCompleted) {
+      throw Exception("PulseAudio is not initialized");
+    }
+    final requestId = newRequestId;
+    _send(IsolateRequest.getCardList(requestId: requestId));
+    final response = await _broadcastStream.firstWhere((message) =>
+            message is OnCardListResponse && message.requestId == requestId)
+        as OnCardListResponse;
+    return response.list;
+  }
+
+  /// Activate the profile named [profileName] of the card named [cardName]
+  Future<void> setCardProfile(String cardName, String profileName) async {
+    if (!_initializedCompleter.isCompleted) {
+      throw Exception("PulseAudio is not initialized");
+    }
+    final requestId = newRequestId;
+    _send(IsolateRequest.setCardProfile(
+        requestId: requestId, cardName: cardName, profileName: profileName));
+    await _broadcastStream.firstWhere((message) =>
+        message is SetCardProfileResponse && message.requestId == requestId);
   }
 
   /// Get [PulseAudioSink] by name

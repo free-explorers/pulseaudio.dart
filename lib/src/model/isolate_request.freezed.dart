@@ -101,6 +101,8 @@ extension IsolateRequestPatterns on IsolateRequest {
     TResult Function(SetSourceMuteRequest value)? setSourceMute,
     TResult Function(SetDefaultSinkRequest value)? setDefaultSink,
     TResult Function(SetDefaultSourceRequest value)? setDefaultSource,
+    TResult Function(GetCardListRequest value)? getCardList,
+    TResult Function(SetCardProfileRequest value)? setCardProfile,
     TResult Function(DisposeRequest value)? dispose,
     required TResult orElse(),
   }) {
@@ -126,6 +128,10 @@ extension IsolateRequestPatterns on IsolateRequest {
         return setDefaultSink(_that);
       case SetDefaultSourceRequest() when setDefaultSource != null:
         return setDefaultSource(_that);
+      case GetCardListRequest() when getCardList != null:
+        return getCardList(_that);
+      case SetCardProfileRequest() when setCardProfile != null:
+        return setCardProfile(_that);
       case DisposeRequest() when dispose != null:
         return dispose(_that);
       case _:
@@ -159,6 +165,8 @@ extension IsolateRequestPatterns on IsolateRequest {
     required TResult Function(SetSourceMuteRequest value) setSourceMute,
     required TResult Function(SetDefaultSinkRequest value) setDefaultSink,
     required TResult Function(SetDefaultSourceRequest value) setDefaultSource,
+    required TResult Function(GetCardListRequest value) getCardList,
+    required TResult Function(SetCardProfileRequest value) setCardProfile,
     required TResult Function(DisposeRequest value) dispose,
   }) {
     final _that = this;
@@ -183,6 +191,10 @@ extension IsolateRequestPatterns on IsolateRequest {
         return setDefaultSink(_that);
       case SetDefaultSourceRequest():
         return setDefaultSource(_that);
+      case GetCardListRequest():
+        return getCardList(_that);
+      case SetCardProfileRequest():
+        return setCardProfile(_that);
       case DisposeRequest():
         return dispose(_that);
     }
@@ -212,6 +224,8 @@ extension IsolateRequestPatterns on IsolateRequest {
     TResult? Function(SetSourceMuteRequest value)? setSourceMute,
     TResult? Function(SetDefaultSinkRequest value)? setDefaultSink,
     TResult? Function(SetDefaultSourceRequest value)? setDefaultSource,
+    TResult? Function(GetCardListRequest value)? getCardList,
+    TResult? Function(SetCardProfileRequest value)? setCardProfile,
     TResult? Function(DisposeRequest value)? dispose,
   }) {
     final _that = this;
@@ -236,6 +250,10 @@ extension IsolateRequestPatterns on IsolateRequest {
         return setDefaultSink(_that);
       case SetDefaultSourceRequest() when setDefaultSource != null:
         return setDefaultSource(_that);
+      case GetCardListRequest() when getCardList != null:
+        return getCardList(_that);
+      case SetCardProfileRequest() when setCardProfile != null:
+        return setCardProfile(_that);
       case DisposeRequest() when dispose != null:
         return dispose(_that);
       case _:
@@ -270,6 +288,9 @@ extension IsolateRequestPatterns on IsolateRequest {
         setSourceMute,
     TResult Function(int requestId, String sinkName)? setDefaultSink,
     TResult Function(int requestId, String sourceName)? setDefaultSource,
+    TResult Function(int requestId)? getCardList,
+    TResult Function(int requestId, String cardName, String profileName)?
+        setCardProfile,
     TResult Function(int requestId)? dispose,
     required TResult orElse(),
   }) {
@@ -295,6 +316,11 @@ extension IsolateRequestPatterns on IsolateRequest {
         return setDefaultSink(_that.requestId, _that.sinkName);
       case SetDefaultSourceRequest() when setDefaultSource != null:
         return setDefaultSource(_that.requestId, _that.sourceName);
+      case GetCardListRequest() when getCardList != null:
+        return getCardList(_that.requestId);
+      case SetCardProfileRequest() when setCardProfile != null:
+        return setCardProfile(
+            _that.requestId, _that.cardName, _that.profileName);
       case DisposeRequest() when dispose != null:
         return dispose(_that.requestId);
       case _:
@@ -332,6 +358,10 @@ extension IsolateRequestPatterns on IsolateRequest {
     required TResult Function(int requestId, String sinkName) setDefaultSink,
     required TResult Function(int requestId, String sourceName)
         setDefaultSource,
+    required TResult Function(int requestId) getCardList,
+    required TResult Function(
+            int requestId, String cardName, String profileName)
+        setCardProfile,
     required TResult Function(int requestId) dispose,
   }) {
     final _that = this;
@@ -356,6 +386,11 @@ extension IsolateRequestPatterns on IsolateRequest {
         return setDefaultSink(_that.requestId, _that.sinkName);
       case SetDefaultSourceRequest():
         return setDefaultSource(_that.requestId, _that.sourceName);
+      case GetCardListRequest():
+        return getCardList(_that.requestId);
+      case SetCardProfileRequest():
+        return setCardProfile(
+            _that.requestId, _that.cardName, _that.profileName);
       case DisposeRequest():
         return dispose(_that.requestId);
     }
@@ -388,6 +423,9 @@ extension IsolateRequestPatterns on IsolateRequest {
         setSourceMute,
     TResult? Function(int requestId, String sinkName)? setDefaultSink,
     TResult? Function(int requestId, String sourceName)? setDefaultSource,
+    TResult? Function(int requestId)? getCardList,
+    TResult? Function(int requestId, String cardName, String profileName)?
+        setCardProfile,
     TResult? Function(int requestId)? dispose,
   }) {
     final _that = this;
@@ -412,6 +450,11 @@ extension IsolateRequestPatterns on IsolateRequest {
         return setDefaultSink(_that.requestId, _that.sinkName);
       case SetDefaultSourceRequest() when setDefaultSource != null:
         return setDefaultSource(_that.requestId, _that.sourceName);
+      case GetCardListRequest() when getCardList != null:
+        return getCardList(_that.requestId);
+      case SetCardProfileRequest() when setCardProfile != null:
+        return setCardProfile(
+            _that.requestId, _that.cardName, _that.profileName);
       case DisposeRequest() when dispose != null:
         return dispose(_that.requestId);
       case _:
@@ -1198,6 +1241,165 @@ class _$SetDefaultSourceRequestCopyWithImpl<$Res>
       sourceName: null == sourceName
           ? _self.sourceName
           : sourceName // ignore: cast_nullable_to_non_nullable
+              as String,
+    ));
+  }
+}
+
+/// @nodoc
+
+class GetCardListRequest implements IsolateRequest {
+  const GetCardListRequest({required this.requestId});
+
+  @override
+  final int requestId;
+
+  /// Create a copy of IsolateRequest
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @pragma('vm:prefer-inline')
+  $GetCardListRequestCopyWith<GetCardListRequest> get copyWith =>
+      _$GetCardListRequestCopyWithImpl<GetCardListRequest>(this, _$identity);
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is GetCardListRequest &&
+            (identical(other.requestId, requestId) ||
+                other.requestId == requestId));
+  }
+
+  @override
+  int get hashCode => Object.hash(runtimeType, requestId);
+
+  @override
+  String toString() {
+    return 'IsolateRequest.getCardList(requestId: $requestId)';
+  }
+}
+
+/// @nodoc
+abstract mixin class $GetCardListRequestCopyWith<$Res>
+    implements $IsolateRequestCopyWith<$Res> {
+  factory $GetCardListRequestCopyWith(
+          GetCardListRequest value, $Res Function(GetCardListRequest) _then) =
+      _$GetCardListRequestCopyWithImpl;
+  @override
+  @useResult
+  $Res call({int requestId});
+}
+
+/// @nodoc
+class _$GetCardListRequestCopyWithImpl<$Res>
+    implements $GetCardListRequestCopyWith<$Res> {
+  _$GetCardListRequestCopyWithImpl(this._self, this._then);
+
+  final GetCardListRequest _self;
+  final $Res Function(GetCardListRequest) _then;
+
+  /// Create a copy of IsolateRequest
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @pragma('vm:prefer-inline')
+  $Res call({
+    Object? requestId = null,
+  }) {
+    return _then(GetCardListRequest(
+      requestId: null == requestId
+          ? _self.requestId
+          : requestId // ignore: cast_nullable_to_non_nullable
+              as int,
+    ));
+  }
+}
+
+/// @nodoc
+
+class SetCardProfileRequest implements IsolateRequest {
+  const SetCardProfileRequest(
+      {required this.requestId,
+      required this.cardName,
+      required this.profileName});
+
+  @override
+  final int requestId;
+  final String cardName;
+  final String profileName;
+
+  /// Create a copy of IsolateRequest
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @pragma('vm:prefer-inline')
+  $SetCardProfileRequestCopyWith<SetCardProfileRequest> get copyWith =>
+      _$SetCardProfileRequestCopyWithImpl<SetCardProfileRequest>(
+          this, _$identity);
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is SetCardProfileRequest &&
+            (identical(other.requestId, requestId) ||
+                other.requestId == requestId) &&
+            (identical(other.cardName, cardName) ||
+                other.cardName == cardName) &&
+            (identical(other.profileName, profileName) ||
+                other.profileName == profileName));
+  }
+
+  @override
+  int get hashCode =>
+      Object.hash(runtimeType, requestId, cardName, profileName);
+
+  @override
+  String toString() {
+    return 'IsolateRequest.setCardProfile(requestId: $requestId, cardName: $cardName, profileName: $profileName)';
+  }
+}
+
+/// @nodoc
+abstract mixin class $SetCardProfileRequestCopyWith<$Res>
+    implements $IsolateRequestCopyWith<$Res> {
+  factory $SetCardProfileRequestCopyWith(SetCardProfileRequest value,
+          $Res Function(SetCardProfileRequest) _then) =
+      _$SetCardProfileRequestCopyWithImpl;
+  @override
+  @useResult
+  $Res call({int requestId, String cardName, String profileName});
+}
+
+/// @nodoc
+class _$SetCardProfileRequestCopyWithImpl<$Res>
+    implements $SetCardProfileRequestCopyWith<$Res> {
+  _$SetCardProfileRequestCopyWithImpl(this._self, this._then);
+
+  final SetCardProfileRequest _self;
+  final $Res Function(SetCardProfileRequest) _then;
+
+  /// Create a copy of IsolateRequest
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @pragma('vm:prefer-inline')
+  $Res call({
+    Object? requestId = null,
+    Object? cardName = null,
+    Object? profileName = null,
+  }) {
+    return _then(SetCardProfileRequest(
+      requestId: null == requestId
+          ? _self.requestId
+          : requestId // ignore: cast_nullable_to_non_nullable
+              as int,
+      cardName: null == cardName
+          ? _self.cardName
+          : cardName // ignore: cast_nullable_to_non_nullable
+              as String,
+      profileName: null == profileName
+          ? _self.profileName
+          : profileName // ignore: cast_nullable_to_non_nullable
               as String,
     ));
   }

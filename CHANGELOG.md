@@ -1,3 +1,15 @@
+## 0.0.14
+* set a sink's or source's volume with one value per channel of that device:
+  `setSinkVolume` and `setSourceVolume` always sent a stereo volume, which
+  PulseAudio refuses for a mono device such as a Bluetooth headset in its
+  hands-free profile, so its volume could not be changed
+* expose the cards and their profiles with `getCardList`, `onCardChanged` and
+  `onCardRemoved`, and activate a profile with `setCardProfile`
+* expose the `card` a sink or source belongs to, its `channels`, `sampleRate`
+  and `properties`
+* require `freezed_annotation` 3.1, and generate the pattern-matching
+  extensions for every model
+
 ## 0.0.13
 * expose the source outputs, the streams recording from a source, with
   `getSourceOutputList`, `onSourceOutputChanged` and `onSourceOutputRemoved`

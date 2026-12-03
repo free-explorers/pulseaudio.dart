@@ -5,6 +5,7 @@ import 'dart:isolate';
 import 'package:ffi/ffi.dart';
 import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:pulseaudio/src/generated_bindings.dart';
+import 'package:pulseaudio/src/model/card.dart';
 import 'package:pulseaudio/src/model/isolate_request.dart';
 import 'package:pulseaudio/src/model/isolate_response.dart';
 import 'package:pulseaudio/src/model/server_info.dart';
@@ -87,6 +88,13 @@ class PulseIsolate {
           break;
         case GetServerInfoRequest():
           _getServerInfo(message.requestId);
+          break;
+        case GetCardListRequest():
+          _getCardList(message.requestId);
+          break;
+        case SetCardProfileRequest():
+          _setCardProfile(
+              message.requestId, message.cardName, message.profileName);
           break;
       }
     });
@@ -440,16 +448,82 @@ class PulseIsolate {
         break;
 
       case PA_SUBSCRIPTION_EVENT_CARD:
-        // A card change can alter its sinks and sources (port availability,
-        // active port, profile) without the server sending a sink or source
-        // event for them, so fetch them again.
-        if (eventType != PA_SUBSCRIPTION_EVENT_REMOVE) {
+        if (eventType == PA_SUBSCRIPTION_EVENT_REMOVE) {
+          _instance!._sendPort.send(IsolateResponse.onCardRemoved(index: idx));
+        } else {
+          op = pa.pa_context_get_card_info_by_index(
+            context,
+            idx,
+            Pointer.fromFunction(_onCardInfoChanged),
+            userdata,
+          );
+          // A card change can alter its sinks and sources (port
+          // availability, active port, profile) without the server sending a
+          // sink or source event for them, so fetch them again.
           _refreshCardDevices(context, idx);
         }
         break;
     }
 
     if (op.address != nullptr.address) pa.pa_operation_unref(op);
+  }
+
+  static void _onCardInfoChanged(
+    Pointer<pa_context> context,
+    Pointer<pa_card_info> card,
+    int eol,
+    Pointer<Void> userdata,
+  ) {
+    if (eol != 0 || card == nullptr) return;
+    _instance!._sendPort.send(IsolateResponse.onCardChanged(
+        card: PulseAudioCard.fromNative(card.ref)));
+  }
+
+  static void _getCardList(int requestId) {
+    final requestIdNative = calloc<Int>()..value = requestId;
+
+    _instance!.responsePerIdMap[requestId] =
+        OnCardListResponse(requestId: requestId, list: []);
+    final operation = pa.pa_context_get_card_info_list(
+      _instance!.context,
+      Pointer.fromFunction(_onCardListInfo),
+      requestIdNative.cast(),
+    );
+
+    _instance!.operationCallbackMap[operation] = () {
+      _instance!._sendPort.send(_instance!.responsePerIdMap.remove(requestId)!);
+      calloc.free(requestIdNative);
+    };
+  }
+
+  static void _onCardListInfo(
+    Pointer<pa_context> context,
+    Pointer<pa_card_info> card,
+    int eol,
+    Pointer<Void> userdata,
+  ) {
+    if (eol != 0 || card == nullptr) return;
+    final requestId = userdata.cast<Int>().value;
+    final response =
+        _instance!.responsePerIdMap[requestId]! as OnCardListResponse;
+    _instance!.responsePerIdMap[requestId] = response.copyWith(
+        list: [...response.list, PulseAudioCard.fromNative(card.ref)]);
+  }
+
+  static void _setCardProfile(int requestId, String card, String profile) {
+    final operation =
+        using((Arena arena) => pa.pa_context_set_card_profile_by_name(
+              _instance!.context,
+              card.toNativeUtf8(allocator: arena).cast(),
+              profile.toNativeUtf8(allocator: arena).cast(),
+              nullptr,
+              nullptr,
+            ));
+    _completeRequest(
+      operation,
+      () => _instance!._sendPort
+          .send(SetCardProfileResponse(requestId: requestId)),
+    );
   }
 
   /// Fetches the sinks and sources of the card at [cardIndex] again and
@@ -522,44 +596,153 @@ class PulseIsolate {
     }
   }
 
+  /// Volumes waiting for their device's description, by request id.
+  ///
+  /// A device only accepts a volume with one value per channel, so
+  /// [_setSinkVolume] and [_setSourceVolume] look the device up first and set
+  /// the volume once its channel count is known.
+  final pendingVolumes = <int, double>{};
+
   static _setSinkVolume(int requestId, String name, double volume) {
-    using((Arena arena) {
-      final pVolume = arena<pa_cvolume>();
-      pa.pa_cvolume_init(pVolume);
-      pa.pa_cvolume_set(pVolume, 2, (volume * PA_VOLUME_NORM).ceil());
+    _instance!.pendingVolumes[requestId] = volume;
+    final requestIdNative = calloc<Int>()..value = requestId;
+    final operation =
+        using((Arena arena) => pa.pa_context_get_sink_info_by_name(
+              _instance!.context,
+              name.toNativeUtf8(allocator: arena).cast(),
+              Pointer.fromFunction(_onSinkInfoForVolume),
+              requestIdNative.cast(),
+            ));
+    if (operation == nullptr) {
+      calloc.free(requestIdNative);
+      _instance!.pendingVolumes.remove(requestId);
+      _instance!._sendPort.send(SetSinkVolumeResponse(requestId: requestId));
+    } else {
+      pa.pa_operation_unref(operation);
+    }
+  }
 
-      final operation = pa.pa_context_set_sink_volume_by_name(
-        _instance!.context,
-        name.toNativeUtf8().cast(),
-        pVolume,
-        nullptr,
-        nullptr,
-      );
-
-      _instance!.operationCallbackMap[operation] = () {
+  /// Sets the pending volume of the request in [userdata] on [sink], or
+  /// answers the request once the lookup ends without one.
+  static void _onSinkInfoForVolume(
+    Pointer<pa_context> context,
+    Pointer<pa_sink_info> sink,
+    int eol,
+    Pointer<Void> userdata,
+  ) {
+    final requestIdNative = userdata.cast<Int>();
+    final requestId = requestIdNative.value;
+    if (eol != 0 || sink == nullptr) {
+      // The lookup ends (eol > 0) or fails (eol < 0) with a call carrying
+      // nothing; a request still pending found no sink.
+      calloc.free(requestIdNative);
+      if (_instance!.pendingVolumes.remove(requestId) != null) {
         _instance!._sendPort.send(SetSinkVolumeResponse(requestId: requestId));
-      };
-    });
+      }
+      return;
+    }
+    final volume = _instance!.pendingVolumes.remove(requestId);
+    if (volume == null) return;
+    final operation =
+        using((Arena arena) => pa.pa_context_set_sink_volume_by_index(
+              context,
+              sink.ref.index,
+              _channelVolume(arena, sink.ref.volume.channels, volume),
+              nullptr,
+              nullptr,
+            ));
+    _completeRequest(
+      operation,
+      () => _instance!._sendPort
+          .send(SetSinkVolumeResponse(requestId: requestId)),
+    );
   }
 
   static _setSourceVolume(int requestId, String name, double volume) {
-    using((Arena arena) {
-      final pVolume = arena<pa_cvolume>();
-      pa.pa_cvolume_init(pVolume);
-      pa.pa_cvolume_set(pVolume, 2, (volume * PA_VOLUME_NORM).ceil());
+    _instance!.pendingVolumes[requestId] = volume;
+    final requestIdNative = calloc<Int>()..value = requestId;
+    final operation =
+        using((Arena arena) => pa.pa_context_get_source_info_by_name(
+              _instance!.context,
+              name.toNativeUtf8(allocator: arena).cast(),
+              Pointer.fromFunction(_onSourceInfoForVolume),
+              requestIdNative.cast(),
+            ));
+    if (operation == nullptr) {
+      calloc.free(requestIdNative);
+      _instance!.pendingVolumes.remove(requestId);
+      _instance!._sendPort.send(SetSourceVolumeResponse(requestId: requestId));
+    } else {
+      pa.pa_operation_unref(operation);
+    }
+  }
 
-      final operation = pa.pa_context_set_source_volume_by_name(
-        _instance!.context,
-        name.toNativeUtf8().cast(),
-        pVolume,
-        nullptr,
-        nullptr,
-      );
-      _instance!.operationCallbackMap[operation] = () {
+  /// Sets the pending volume of the request in [userdata] on [source], or
+  /// answers the request once the lookup ends without one.
+  static void _onSourceInfoForVolume(
+    Pointer<pa_context> context,
+    Pointer<pa_source_info> source,
+    int eol,
+    Pointer<Void> userdata,
+  ) {
+    final requestIdNative = userdata.cast<Int>();
+    final requestId = requestIdNative.value;
+    if (eol != 0 || source == nullptr) {
+      calloc.free(requestIdNative);
+      if (_instance!.pendingVolumes.remove(requestId) != null) {
         _instance!._sendPort
             .send(SetSourceVolumeResponse(requestId: requestId));
-      };
-    });
+      }
+      return;
+    }
+    final volume = _instance!.pendingVolumes.remove(requestId);
+    if (volume == null) return;
+    final operation =
+        using((Arena arena) => pa.pa_context_set_source_volume_by_index(
+              context,
+              source.ref.index,
+              _channelVolume(arena, source.ref.volume.channels, volume),
+              nullptr,
+              nullptr,
+            ));
+    _completeRequest(
+      operation,
+      () => _instance!._sendPort
+          .send(SetSourceVolumeResponse(requestId: requestId)),
+    );
+  }
+
+  /// [volume] on each of a device's [channels].
+  ///
+  /// The server refuses a volume whose channel count is neither one nor the
+  /// device's own: a stereo volume on a mono device, such as a Bluetooth
+  /// headset in its hands-free profile, would change nothing.
+  static Pointer<pa_cvolume> _channelVolume(
+    Allocator allocator,
+    int channels,
+    double volume,
+  ) {
+    final cvolume = allocator<pa_cvolume>();
+    pa.pa_cvolume_init(cvolume);
+    pa.pa_cvolume_set(
+      cvolume,
+      channels > 0 ? channels : 1,
+      (volume * PA_VOLUME_NORM).ceil(),
+    );
+    return cvolume;
+  }
+
+  /// Answers a request with [respond] once [operation] is done, or at once if
+  /// it could not be started.
+  static void _completeRequest(
+    Pointer<pa_operation> operation,
+    void Function() respond,
+  ) {
+    if (operation == nullptr) {
+      respond();
+    } else {
+      _instance!.operationCallbackMap[operation] = respond;
+    }
   }
 
   static _setSinkMute(int requestId, String name, bool mute) {

@@ -15,6 +15,7 @@
 /// the main isolate.
 library pulseaudio;
 
+export 'src/model/card.dart';
 export 'src/model/server_info.dart';
 export 'src/model/sink.dart';
 export 'src/model/source.dart';

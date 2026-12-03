@@ -3,6 +3,7 @@ import 'dart:ffi';
 import 'package:ffi/ffi.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:pulseaudio/src/generated_bindings.dart';
+import 'package:pulseaudio/src/model/proplist.dart';
 import 'package:pulseaudio/src/pulse_isolate.dart';
 
 part 'source.freezed.dart';
@@ -16,6 +17,20 @@ abstract class PulseAudioSource with _$PulseAudioSource {
     required bool mute,
     required double volume,
     @Default(true) bool available,
+
+    /// The index of the card it belongs to, or null when it has none.
+    int? card,
+
+    /// The number of channels it carries.
+    @Default(0) int channels,
+
+    /// The sample rate it runs at, in Hz.
+    @Default(0) int sampleRate,
+
+    /// Its properties, such as `device.bus` or the codec of a Bluetooth
+    /// device (`api.bluez5.codec` with PipeWire, `bluetooth.codec` with
+    /// PulseAudio).
+    @Default(<String, String>{}) Map<String, String> properties,
 
     /// Whether the source captures what a sink plays.
     @Default(false) bool isMonitor,
@@ -36,6 +51,10 @@ abstract class PulseAudioSource with _$PulseAudioSource {
       mute: source.mute == 1,
       volume: volumeAvg,
       available: _hasAvailablePort(source),
+      card: source.card == PA_INVALID_INDEX ? null : source.card,
+      channels: source.sample_spec.channels,
+      sampleRate: source.sample_spec.rate,
+      properties: proplistToMap(source.proplist),
       isMonitor: source.monitor_of_sink != PA_INVALID_INDEX,
     );
   }
